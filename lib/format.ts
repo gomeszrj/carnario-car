@@ -1,0 +1,20 @@
+import type { Settings, Vehicle } from './types';
+export const CATEGORIES = [['hatch', 'Hatch'], ['sedan', 'Sedan'], ['4x4', '4x4'], ['minivan', 'Minivan'], ['picape-e-carga', 'Picape e carga'], ['classico', 'Clássico'], ['moto', 'Moto']] as const;
+export const catName = (s: string) => CATEGORIES.find(c => c[0] === s)?.[1] ?? s;
+export const brl = (n: number) => 'R$\u00a0' + n.toLocaleString('pt-BR');
+export const km = (n: number | null) => n ? n.toLocaleString('pt-BR') + ' km' : null;
+export const model = (v: Vehicle) => [v.name, v.version].filter(Boolean).join(' ');
+export const full = (v: Vehicle) => `${v.brand} ${model(v)} ${v.year}`;
+export const price = (v: Vehicle) => v.promo_price ?? v.price;
+export const facts = (v: Vehicle) => [v.fuel, v.gear, km(v.km)].filter(Boolean).join(', ');
+export const cut = (v: Vehicle) => v.photos.find(p => p.kind === 'recorte');
+export const shot = (v: Vehicle) => v.photos.find(p => p.kind === 'foto');
+export const wa = (number: string, text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+export const waCar = (v: Vehicle) => `Olá! Tenho interesse no ${full(v)}, anunciado por ${brl(price(v)).replace('\u00a0', ' ')}. Ainda está disponível?`;
+export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
+export const hours = (r: string) => r.replace(/0?(\d+):00/g, '$1h').replace(/0?(\d+):(\d\d)/g, '$1h$2').replace('-', ' às ');
+export const maps = (c: Settings['contact']) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${c.street}, ${c.district}, ${c.city} ${c.state}`);
+export const HOMOLOG = process.env.NEXT_PUBLIC_HOMOLOG === '1';
+/** Endereço de arquivo e de página. Na prévia de homologação os caminhos são relativos. */
+export const asset = (p: string) => HOMOLOG ? '.' + p : p;
+export const go = (p: string) => HOMOLOG ? '#' + (p.replace(/^\//, '').replace(/\//g, '--').replace(/#.*/, '') || 'inicio') : p;

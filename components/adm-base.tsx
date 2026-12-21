@@ -1,0 +1,6 @@
+import { alternar, excluirItem, mover } from '@/lib/acoes';
+import { Apagar } from './adm';
+export const Botao = ({ acao, campos, children, rotulo }: { acao: (f: FormData) => Promise<void>; campos: Record<string, string>; children: React.ReactNode; rotulo?: string }) => <form action={acao}>{Object.entries(campos).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}<button className="mi" aria-label={rotulo}>{children}</button></form>;
+export const Ordem = ({ tabela, id }: { tabela: string; id: string }) => <><Botao acao={mover} campos={{ tabela, id, dir: '-1' }} rotulo="Subir">↑</Botao><Botao acao={mover} campos={{ tabela, id, dir: '1' }} rotulo="Descer">↓</Botao></>;
+export const Controles = ({ tabela, id, ativo }: { tabela: string; id: string; ativo: boolean }) => <div className="acs"><Ordem tabela={tabela} id={id} /><Botao acao={alternar} campos={{ tabela, id }}>{ativo ? 'Desativar' : 'Ativar'}</Botao><Apagar acao={excluirItem} campos={{ tabela, id }} /></div>;
+export const C = ({ n, r, v, className, ...p }: { n: string; r: string; v?: string | number | null } & React.InputHTMLAttributes<HTMLInputElement>) => <label className={className}>{r}<input className="cp" name={n} defaultValue={v ?? ''} {...p} /></label>;

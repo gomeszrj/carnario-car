@@ -1,0 +1,1254 @@
+{
+ "vehicles": [
+  {
+   "slug": "clio-2015",
+   "brand": "Renault",
+   "name": "Clio",
+   "version": "1.0 16v",
+   "year": 2015,
+   "model_year": "2014/2015",
+   "price": 24900,
+   "promo_price": null,
+   "fuel": "Flex",
+   "gear": "Manual",
+   "km": 174000,
+   "options": null,
+   "note": null,
+   "entry": 12500,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": true,
+   "position": 0,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/clio-2015.webp",
+     "small": "/foto/clio-2015-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/clio-2015.webp",
+     "small": "/recorte/clio-2015-p.webp",
+     "depth": "/prof/clio-2015.webp",
+     "width": 627,
+     "height": 485
+    }
+   ]
+  },
+  {
+   "slug": "onix-2023",
+   "brand": "Chevrolet",
+   "name": "Onix",
+   "version": "1.0",
+   "year": 2023,
+   "model_year": "2022/2023",
+   "price": 59900,
+   "promo_price": null,
+   "fuel": "Flex",
+   "gear": "Manual",
+   "km": null,
+   "options": "Completo",
+   "note": null,
+   "entry": null,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": true,
+   "position": 1,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/onix-2023.webp",
+     "small": "/foto/onix-2023-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/onix-2023.webp",
+     "small": "/recorte/onix-2023-p.webp",
+     "depth": "/prof/onix-2023.webp",
+     "width": 640,
+     "height": 510
+    }
+   ]
+  },
+  {
+   "slug": "fusca-1977",
+   "brand": "Volkswagen",
+   "name": "Fusca",
+   "version": "1300 L",
+   "year": 1977,
+   "model_year": null,
+   "price": 22900,
+   "promo_price": null,
+   "fuel": null,
+   "gear": null,
+   "km": null,
+   "options": null,
+   "note": null,
+   "entry": null,
+   "category": "classico",
+   "status": "ativo",
+   "featured": false,
+   "position": 2,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/fusca-1977.webp",
+     "small": "/foto/fusca-1977-p.webp",
+     "width": 704,
+     "height": 522
+    }
+   ]
+  },
+  {
+   "slug": "lancer-2017",
+   "brand": "Mitsubishi",
+   "name": "Lancer",
+   "version": "2.0 CVT",
+   "year": 2017,
+   "model_year": null,
+   "price": 45900,
+   "promo_price": null,
+   "fuel": null,
+   "gear": "Automático (CVT)",
+   "km": null,
+   "options": null,
+   "note": null,
+   "entry": null,
+   "category": "sedan",
+   "status": "ativo",
+   "featured": false,
+   "position": 3,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/lancer-2017.webp",
+     "small": "/foto/lancer-2017-p.webp",
+     "width": 704,
+     "height": 528
+    }
+   ]
+  },
+  {
+   "slug": "pajero-2006",
+   "brand": "Mitsubishi",
+   "name": "Pajero",
+   "version": "2.0 16v",
+   "year": 2006,
+   "model_year": "2005/2006",
+   "price": 31900,
+   "promo_price": null,
+   "fuel": "Gasolina",
+   "gear": "Manual",
+   "km": null,
+   "options": "Completa",
+   "note": null,
+   "entry": 16000,
+   "category": "4x4",
+   "status": "ativo",
+   "featured": true,
+   "position": 4,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/pajero-2006.webp",
+     "small": "/foto/pajero-2006-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/pajero-2006.webp",
+     "small": "/recorte/pajero-2006-p.webp",
+     "depth": "/prof/pajero-2006.webp",
+     "width": 521,
+     "height": 487
+    }
+   ]
+  },
+  {
+   "slug": "ka-2019",
+   "brand": "Ford",
+   "name": "Ka",
+   "version": "1.5",
+   "year": 2019,
+   "model_year": "2019/2019",
+   "price": 49900,
+   "promo_price": null,
+   "fuel": "Flex",
+   "gear": "Manual",
+   "km": 117346,
+   "options": "Completo",
+   "note": null,
+   "entry": null,
+   "category": "sedan",
+   "status": "ativo",
+   "featured": true,
+   "position": 5,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/ka-2019.webp",
+     "small": "/foto/ka-2019-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/ka-2019.webp",
+     "small": "/recorte/ka-2019-p.webp",
+     "depth": "/prof/ka-2019.webp",
+     "width": 522,
+     "height": 385
+    }
+   ]
+  },
+  {
+   "slug": "saveiro-1999",
+   "brand": "Volkswagen",
+   "name": "Saveiro",
+   "version": "1.6",
+   "year": 1999,
+   "model_year": "1998/1999",
+   "price": 25000,
+   "promo_price": null,
+   "fuel": "Gasolina + GNV",
+   "gear": "Manual",
+   "km": 202174,
+   "options": null,
+   "note": null,
+   "entry": 12500,
+   "category": "picape-e-carga",
+   "status": "ativo",
+   "featured": true,
+   "position": 6,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/saveiro-1999.webp",
+     "small": "/foto/saveiro-1999-p.webp",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/saveiro-1999.webp",
+     "small": "/recorte/saveiro-1999-p.webp",
+     "depth": "/prof/saveiro-1999.webp",
+     "width": 709,
+     "height": 458
+    }
+   ]
+  },
+  {
+   "slug": "cruze-2013",
+   "brand": "Chevrolet",
+   "name": "Cruze",
+   "version": "1.8 16v",
+   "year": 2013,
+   "model_year": "2013/2013",
+   "price": 48900,
+   "promo_price": null,
+   "fuel": "Flex",
+   "gear": "Manual",
+   "km": null,
+   "options": "Completo",
+   "note": null,
+   "entry": null,
+   "category": "sedan",
+   "status": "ativo",
+   "featured": true,
+   "position": 7,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/cruze-2013.webp",
+     "small": "/foto/cruze-2013-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/cruze-2013.webp",
+     "small": "/recorte/cruze-2013-p.webp",
+     "depth": "/prof/cruze-2013.webp",
+     "width": 667,
+     "height": 414
+    }
+   ]
+  },
+  {
+   "slug": "fazer-2006",
+   "brand": "Yamaha",
+   "name": "Fazer",
+   "version": "250",
+   "year": 2006,
+   "model_year": "2005/2006",
+   "price": 10900,
+   "promo_price": null,
+   "fuel": "Gasolina",
+   "gear": null,
+   "km": 206000,
+   "options": null,
+   "note": "Documento em dia, 2026 pago",
+   "entry": null,
+   "category": "moto",
+   "status": "ativo",
+   "featured": false,
+   "position": 8,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/fazer-2006.webp",
+     "small": "/foto/fazer-2006-p.webp",
+     "width": 704,
+     "height": 939
+    }
+   ]
+  },
+  {
+   "slug": "i30-2010",
+   "brand": "Hyundai",
+   "name": "i30",
+   "version": "2.0",
+   "year": 2010,
+   "model_year": "2009/2010",
+   "price": 39900,
+   "promo_price": null,
+   "fuel": "Gasolina",
+   "gear": "Automático",
+   "km": null,
+   "options": "Completo",
+   "note": null,
+   "entry": null,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": true,
+   "position": 9,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/i30-2010.webp",
+     "small": "/foto/i30-2010-p.webp",
+     "width": 704,
+     "height": 941
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/i30-2010.webp",
+     "small": "/recorte/i30-2010-p.webp",
+     "depth": "/prof/i30-2010.webp",
+     "width": 666,
+     "height": 451
+    }
+   ]
+  },
+  {
+   "slug": "f4000-1976",
+   "brand": "Ford",
+   "name": "F4000",
+   "version": "baú",
+   "year": 1976,
+   "model_year": null,
+   "price": 35000,
+   "promo_price": null,
+   "fuel": "Diesel",
+   "gear": null,
+   "km": null,
+   "options": null,
+   "note": null,
+   "entry": null,
+   "category": "picape-e-carga",
+   "status": "ativo",
+   "featured": false,
+   "position": 10,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/f4000-1976.webp",
+     "small": "/foto/f4000-1976-p.webp",
+     "width": 704,
+     "height": 527
+    }
+   ]
+  },
+  {
+   "slug": "hb20-2014",
+   "brand": "Hyundai",
+   "name": "HB20",
+   "version": "1.0 Comfort",
+   "year": 2014,
+   "model_year": "2013/2014",
+   "price": 35000,
+   "promo_price": null,
+   "fuel": "Flex + GNV",
+   "gear": "Manual",
+   "km": null,
+   "options": "Completo",
+   "note": null,
+   "entry": null,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": true,
+   "position": 11,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/hb20-2014.webp",
+     "small": "/foto/hb20-2014-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/hb20-2014.webp",
+     "small": "/recorte/hb20-2014-p.webp",
+     "depth": "/prof/hb20-2014.webp",
+     "width": 674,
+     "height": 494
+    }
+   ]
+  },
+  {
+   "slug": "pajero-2004",
+   "brand": "Mitsubishi",
+   "name": "Pajero",
+   "version": "4x4",
+   "year": 2004,
+   "model_year": "2004/2004",
+   "price": 30000,
+   "promo_price": null,
+   "fuel": "Gasolina + GNV",
+   "gear": "Automático",
+   "km": null,
+   "options": "Completa",
+   "note": null,
+   "entry": null,
+   "category": "4x4",
+   "status": "ativo",
+   "featured": false,
+   "position": 12,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/pajero-2004.webp",
+     "small": "/foto/pajero-2004-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/pajero-2004.webp",
+     "small": "/recorte/pajero-2004-p.webp",
+     "depth": "/prof/pajero-2004.webp",
+     "width": 624,
+     "height": 534
+    }
+   ]
+  },
+  {
+   "slug": "corolla-2005",
+   "brand": "Toyota",
+   "name": "Corolla",
+   "version": "XEi 1.8 VVT",
+   "year": 2005,
+   "model_year": null,
+   "price": 32900,
+   "promo_price": null,
+   "fuel": "Com GNV",
+   "gear": "Automático",
+   "km": null,
+   "options": null,
+   "note": null,
+   "entry": null,
+   "category": "sedan",
+   "status": "ativo",
+   "featured": false,
+   "position": 13,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/corolla-2005.webp",
+     "small": "/foto/corolla-2005-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/corolla-2005.webp",
+     "small": "/recorte/corolla-2005-p.webp",
+     "depth": "/prof/corolla-2005.webp",
+     "width": 636,
+     "height": 439
+    }
+   ]
+  },
+  {
+   "slug": "uno-2018",
+   "brand": "Fiat",
+   "name": "Uno",
+   "version": "1.0",
+   "year": 2018,
+   "model_year": "2017/2018",
+   "price": 34900,
+   "promo_price": null,
+   "fuel": "Flex",
+   "gear": "Manual",
+   "km": null,
+   "options": "Completa",
+   "note": null,
+   "entry": null,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": false,
+   "position": 14,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/uno-2018.webp",
+     "small": "/foto/uno-2018-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/uno-2018.webp",
+     "small": "/recorte/uno-2018-p.webp",
+     "depth": "/prof/uno-2018.webp",
+     "width": 567,
+     "height": 431
+    }
+   ]
+  },
+  {
+   "slug": "logan-2019",
+   "brand": "Renault",
+   "name": "Logan",
+   "version": "1.0",
+   "year": 2019,
+   "model_year": "2018/2019",
+   "price": 35900,
+   "promo_price": null,
+   "fuel": "Flex",
+   "gear": "Manual",
+   "km": null,
+   "options": "Completo",
+   "note": null,
+   "entry": null,
+   "category": "sedan",
+   "status": "ativo",
+   "featured": false,
+   "position": 15,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/logan-2019.webp",
+     "small": "/foto/logan-2019-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/logan-2019.webp",
+     "small": "/recorte/logan-2019-p.webp",
+     "depth": "/prof/logan-2019.webp",
+     "width": 517,
+     "height": 487
+    }
+   ]
+  },
+  {
+   "slug": "march-2012",
+   "brand": "Nissan",
+   "name": "March",
+   "version": null,
+   "year": 2012,
+   "model_year": null,
+   "price": 36900,
+   "promo_price": null,
+   "fuel": null,
+   "gear": null,
+   "km": null,
+   "options": null,
+   "note": null,
+   "entry": null,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": true,
+   "position": 16,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/march-2012.webp",
+     "small": "/foto/march-2012-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/march-2012.webp",
+     "small": "/recorte/march-2012-p.webp",
+     "depth": "/prof/march-2012.webp",
+     "width": 611,
+     "height": 530
+    }
+   ]
+  },
+  {
+   "slug": "sandero-2019",
+   "brand": "Renault",
+   "name": "Sandero",
+   "version": null,
+   "year": 2019,
+   "model_year": "2018/2019",
+   "price": 34900,
+   "promo_price": null,
+   "fuel": "Flex + GNV",
+   "gear": "Manual",
+   "km": 115275,
+   "options": "Completo",
+   "note": null,
+   "entry": null,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": false,
+   "position": 17,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/sandero-2019.webp",
+     "small": "/foto/sandero-2019-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/sandero-2019.webp",
+     "small": "/recorte/sandero-2019-p.webp",
+     "depth": "/prof/sandero-2019.webp",
+     "width": 704,
+     "height": 495
+    }
+   ]
+  },
+  {
+   "slug": "siena-2014",
+   "brand": "Fiat",
+   "name": "Siena",
+   "version": "Fire 1.4 Flex",
+   "year": 2014,
+   "model_year": null,
+   "price": 32900,
+   "promo_price": null,
+   "fuel": "Flex com GNV",
+   "gear": null,
+   "km": null,
+   "options": "Completo",
+   "note": null,
+   "entry": null,
+   "category": "sedan",
+   "status": "ativo",
+   "featured": false,
+   "position": 18,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/siena-2014.webp",
+     "small": "/foto/siena-2014-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/siena-2014.webp",
+     "small": "/recorte/siena-2014-p.webp",
+     "depth": "/prof/siena-2014.webp",
+     "width": 539,
+     "height": 419
+    }
+   ]
+  },
+  {
+   "slug": "celta-2015",
+   "brand": "Chevrolet",
+   "name": "Celta",
+   "version": "1.0 8v",
+   "year": 2015,
+   "model_year": "2014/2015",
+   "price": 29900,
+   "promo_price": null,
+   "fuel": "Flex + GNV",
+   "gear": "Manual",
+   "km": null,
+   "options": "Completa",
+   "note": "Ar-condicionado gelando",
+   "entry": null,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": false,
+   "position": 19,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/celta-2015.webp",
+     "small": "/foto/celta-2015-p.webp",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/celta-2015.webp",
+     "small": "/recorte/celta-2015-p.webp",
+     "depth": "/prof/celta-2015.webp",
+     "width": 521,
+     "height": 454
+    }
+   ]
+  },
+  {
+   "slug": "fiesta-2013",
+   "brand": "Ford",
+   "name": "Fiesta",
+   "version": "1.6",
+   "year": 2013,
+   "model_year": "2012/2013",
+   "price": 26900,
+   "promo_price": null,
+   "fuel": "Flex + GNV",
+   "gear": "Manual",
+   "km": null,
+   "options": "Completo",
+   "note": null,
+   "entry": 10000,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": false,
+   "position": 20,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/fiesta-2013.webp",
+     "small": "/foto/fiesta-2013-p.webp",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/fiesta-2013.webp",
+     "small": "/recorte/fiesta-2013-p.webp",
+     "depth": "/prof/fiesta-2013.webp",
+     "width": 577,
+     "height": 436
+    }
+   ]
+  },
+  {
+   "slug": "logan-2013",
+   "brand": "Renault",
+   "name": "Logan",
+   "version": "1.6",
+   "year": 2013,
+   "model_year": "2013/2013",
+   "price": 25900,
+   "promo_price": null,
+   "fuel": "Flex + GNV",
+   "gear": "Manual",
+   "km": null,
+   "options": "Completo",
+   "note": null,
+   "entry": null,
+   "category": "sedan",
+   "status": "ativo",
+   "featured": false,
+   "position": 21,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/logan-2013.webp",
+     "small": "/foto/logan-2013-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/logan-2013.webp",
+     "small": "/recorte/logan-2013-p.webp",
+     "depth": "/prof/logan-2013.webp",
+     "width": 444,
+     "height": 386
+    }
+   ]
+  },
+  {
+   "slug": "ptcruiser-2008",
+   "brand": "Chrysler",
+   "name": "PT Cruiser",
+   "version": "Classic",
+   "year": 2008,
+   "model_year": null,
+   "price": 25000,
+   "promo_price": null,
+   "fuel": null,
+   "gear": null,
+   "km": null,
+   "options": null,
+   "note": null,
+   "entry": null,
+   "category": "minivan",
+   "status": "ativo",
+   "featured": false,
+   "position": 22,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/ptcruiser-2008.webp",
+     "small": "/foto/ptcruiser-2008-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/ptcruiser-2008.webp",
+     "small": "/recorte/ptcruiser-2008-p.webp",
+     "depth": "/prof/ptcruiser-2008.webp",
+     "width": 534,
+     "height": 624
+    }
+   ]
+  },
+  {
+   "slug": "celta-2013",
+   "brand": "Chevrolet",
+   "name": "Celta",
+   "version": "1.0 LT",
+   "year": 2013,
+   "model_year": null,
+   "price": 24900,
+   "promo_price": null,
+   "fuel": "Com GNV",
+   "gear": null,
+   "km": null,
+   "options": null,
+   "note": "Econômico, bom para o dia a dia ou trabalho",
+   "entry": null,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": false,
+   "position": 23,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/celta-2013.webp",
+     "small": "/foto/celta-2013-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/celta-2013.webp",
+     "small": "/recorte/celta-2013-p.webp",
+     "depth": "/prof/celta-2013.webp",
+     "width": 481,
+     "height": 367
+    }
+   ]
+  },
+  {
+   "slug": "gol-2011",
+   "brand": "Volkswagen",
+   "name": "Gol",
+   "version": "1.0",
+   "year": 2011,
+   "model_year": "2010/2011",
+   "price": 23900,
+   "promo_price": null,
+   "fuel": "Flex + GNV",
+   "gear": "Manual",
+   "km": null,
+   "options": "Vidro, trava e ar",
+   "note": null,
+   "entry": null,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": true,
+   "position": 24,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/gol-2011.webp",
+     "small": "/foto/gol-2011-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/gol-2011.webp",
+     "small": "/recorte/gol-2011-p.webp",
+     "depth": "/prof/gol-2011.webp",
+     "width": 585,
+     "height": 453
+    }
+   ]
+  },
+  {
+   "slug": "a3-2003",
+   "brand": "Audi",
+   "name": "A3",
+   "version": "1.8",
+   "year": 2003,
+   "model_year": "2003/2003",
+   "price": 21900,
+   "promo_price": null,
+   "fuel": "Gasolina + GNV",
+   "gear": "Manual",
+   "km": null,
+   "options": "Completo",
+   "note": null,
+   "entry": 10000,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": false,
+   "position": 25,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/a3-2003.webp",
+     "small": "/foto/a3-2003-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/a3-2003.webp",
+     "small": "/recorte/a3-2003-p.webp",
+     "depth": "/prof/a3-2003.webp",
+     "width": 554,
+     "height": 440
+    }
+   ]
+  },
+  {
+   "slug": "meriva-2007",
+   "brand": "Chevrolet",
+   "name": "Meriva",
+   "version": "Joy 1.8",
+   "year": 2007,
+   "model_year": "2007/2007",
+   "price": 19900,
+   "promo_price": null,
+   "fuel": "Flex + GNV",
+   "gear": "Manual",
+   "km": 220131,
+   "options": "Completo",
+   "note": null,
+   "entry": 10000,
+   "category": "minivan",
+   "status": "ativo",
+   "featured": false,
+   "position": 26,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/meriva-2007.webp",
+     "small": "/foto/meriva-2007-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/meriva-2007.webp",
+     "small": "/recorte/meriva-2007-p.webp",
+     "depth": "/prof/meriva-2007.webp",
+     "width": 669,
+     "height": 484
+    }
+   ]
+  },
+  {
+   "slug": "palio-2016",
+   "brand": "Fiat",
+   "name": "Palio",
+   "version": "Fire 1.0 8v",
+   "year": 2016,
+   "model_year": "2016/2016",
+   "price": 18000,
+   "promo_price": null,
+   "fuel": "Flex + GNV",
+   "gear": "Manual",
+   "km": null,
+   "options": "Básica",
+   "note": null,
+   "entry": 9000,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": false,
+   "position": 27,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/palio-2016.webp",
+     "small": "/foto/palio-2016-p.webp",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/palio-2016.webp",
+     "small": "/recorte/palio-2016-p.webp",
+     "depth": "/prof/palio-2016.webp",
+     "width": 418,
+     "height": 357
+    }
+   ]
+  },
+  {
+   "slug": "astra-2000",
+   "brand": "Chevrolet",
+   "name": "Astra",
+   "version": null,
+   "year": 2000,
+   "model_year": "2000/2000",
+   "price": 9900,
+   "promo_price": null,
+   "fuel": "Gasolina + GNV",
+   "gear": "Manual",
+   "km": null,
+   "options": "Básico",
+   "note": null,
+   "entry": null,
+   "category": "hatch",
+   "status": "ativo",
+   "featured": false,
+   "position": 28,
+   "photos": [
+    {
+     "kind": "foto",
+     "url": "/foto/astra-2000.webp",
+     "small": "/foto/astra-2000-p.webp",
+     "width": 704,
+     "height": 939
+    },
+    {
+     "kind": "recorte",
+     "url": "/recorte/astra-2000.webp",
+     "small": "/recorte/astra-2000-p.webp",
+     "depth": "/prof/astra-2000.webp",
+     "width": 493,
+     "height": 411
+    }
+   ]
+  }
+ ],
+ "rentals": [
+  {
+   "name": "Sandero 1.0",
+   "year": 2015,
+   "info": "Hatch, completo com GNV",
+   "tiers": [
+    {
+     "deposit": 1000,
+     "week": 700
+    },
+    {
+     "deposit": 1500,
+     "week": 650
+    },
+    {
+     "deposit": 2000,
+     "week": 600
+    },
+    {
+     "deposit": 2500,
+     "week": 550
+    },
+    {
+     "deposit": 3000,
+     "week": 500
+    }
+   ],
+   "position": 0
+  },
+  {
+   "name": "Sandero 1.0",
+   "year": 2016,
+   "info": "Hatch, completo, flex",
+   "tiers": [
+    {
+     "deposit": 1000,
+     "week": 700
+    },
+    {
+     "deposit": 1500,
+     "week": 650
+    },
+    {
+     "deposit": 2000,
+     "week": 600
+    },
+    {
+     "deposit": 2500,
+     "week": 550
+    },
+    {
+     "deposit": 3000,
+     "week": 500
+    }
+   ],
+   "position": 1
+  },
+  {
+   "name": "Fiesta",
+   "year": 2014,
+   "info": "Hatch, completo, flex",
+   "tiers": [
+    {
+     "deposit": 1000,
+     "week": 700
+    },
+    {
+     "deposit": 1500,
+     "week": 650
+    },
+    {
+     "deposit": 2000,
+     "week": 600
+    },
+    {
+     "deposit": 2500,
+     "week": 550
+    },
+    {
+     "deposit": 3000,
+     "week": 500
+    }
+   ],
+   "position": 2
+  },
+  {
+   "name": "Logan 1.6",
+   "year": 2017,
+   "info": "Sedan, completo com GNV",
+   "tiers": [
+    {
+     "deposit": 1500,
+     "week": 750
+    },
+    {
+     "deposit": 2000,
+     "week": 700
+    },
+    {
+     "deposit": 2500,
+     "week": 650
+    },
+    {
+     "deposit": 3000,
+     "week": 600
+    },
+    {
+     "deposit": 3500,
+     "week": 550
+    }
+   ],
+   "position": 3
+  },
+  {
+   "name": "HB20 1.0",
+   "year": 2014,
+   "info": "Hatch, completo com GNV",
+   "tiers": [
+    {
+     "deposit": 1000,
+     "week": 700
+    },
+    {
+     "deposit": 1500,
+     "week": 650
+    },
+    {
+     "deposit": 2000,
+     "week": 600
+    },
+    {
+     "deposit": 2500,
+     "week": 550
+    },
+    {
+     "deposit": 3000,
+     "week": 500
+    }
+   ],
+   "position": 4
+  }
+ ],
+ "faqs": [
+  {
+   "question": "Os carros têm garantia?",
+   "answer": "Sim. Os anúncios da loja incluem garantia de motor e caixa. As condições de cada veículo são confirmadas no atendimento.",
+   "position": 0
+  },
+  {
+   "question": "Vocês vendem na promissória?",
+   "answer": "Sim, para os veículos que têm valor de entrada indicado no anúncio. O restante é combinado direto com a loja.",
+   "position": 1
+  },
+  {
+   "question": "Aceitam meu usado na troca?",
+   "answer": "Sim. Envie marca, modelo, ano e quilometragem pelo WhatsApp ou pela página Vender meu carro para receber uma avaliação.",
+   "position": 2
+  },
+  {
+   "question": "A simulação é paga?",
+   "answer": "Não. A simulação é gratuita.",
+   "position": 3
+  },
+  {
+   "question": "Como funciona o aluguel?",
+   "answer": "O pagamento é semanal e depende da caução: quanto maior a caução, menor o valor da semana. Os carros e valores estão na página Aluguel.",
+   "position": 4
+  },
+  {
+   "question": "Onde fica a loja e qual o horário?",
+   "answer": "Av. Domingos Damasceno Duarte, Qd. 31 Lt. 14, Trindade, São Gonçalo. Segunda a sexta, das 8h às 18h. Sábado, das 8h às 17h.",
+   "position": 5
+  }
+ ],
+ "testimonials": [],
+ "settings": {
+  "home": {
+   "title": "Realizando sonhos sobre 4 rodas",
+   "subtitle": "Seminovos com garantia de motor e caixa, na Trindade, em São Gonçalo.",
+   "banner": "",
+   "bannerLink": ""
+  },
+  "about": {
+   "title": "Na Trindade desde 2007",
+   "text": "A Canário Car é uma concessionária de veículos seminovos fundada em 2007 e conhecida em São Gonçalo, principalmente na Trindade.\n\nO atendimento é pessoal: você conversa com a gente, vê o carro no pátio e monta a proposta do seu jeito."
+  },
+  "contact": {
+   "whatsapp": "5521989916176",
+   "phone": "(21) 98991-6176",
+   "email": "canariocar6@gmail.com",
+   "instagram": "canariocar6",
+   "street": "Av. Domingos Damasceno Duarte, Qd. 31 Lt. 14",
+   "district": "Trindade",
+   "city": "São Gonçalo",
+   "state": "RJ",
+   "week": "08:00-18:00",
+   "saturday": "08:00-17:00",
+   "sunday": ""
+  },
+  "seo": {
+   "title": "Canário Car: seminovos em São Gonçalo, Trindade",
+   "description": "Carros seminovos com garantia de motor e caixa na Trindade, São Gonçalo. Veja o estoque com fotos e preços, alugue por semana ou venda seu carro."
+  },
+  "analytics": {
+   "ga4": "",
+   "gtm": "",
+   "pixel": ""
+  }
+ }
+}

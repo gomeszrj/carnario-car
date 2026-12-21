@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+backups
+test-results
+playwright-report
+*.tsbuildinfo
+next-env.d.ts
+.next-homolog
+homolog

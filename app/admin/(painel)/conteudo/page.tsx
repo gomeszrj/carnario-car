@@ -1,0 +1,12 @@
+import { Form } from '@/components/adm';
+import { C } from '@/components/adm-base';
+import { salvarConteudo } from '@/lib/acoes';
+import { requireUser } from '@/lib/auth';
+import { getSettings } from '@/lib/data';
+const G = ({ g }: { g: string }) => <input type="hidden" name="grupo" value={g} />;
+export default async function P() { await requireUser('admin'); const s = await getSettings(), c = s.contact; return <><h1>Textos e contatos</h1>
+  <h2>Página inicial</h2><Form acao={salvarConteudo}><G g="home" /><C n="title" r="Título principal" v={s.home.title} className="w" required /><C n="subtitle" r="Subtítulo" v={s.home.subtitle} className="w" /><C n="banner" r="Aviso no topo do site (deixe vazio para esconder)" v={s.home.banner} className="m" /><C n="bannerLink" r="Link do aviso" v={s.home.bannerLink} placeholder="/estoque" /></Form>
+  <h2>Sobre a loja</h2><Form acao={salvarConteudo}><G g="about" /><C n="title" r="Título" v={s.about.title} className="w" required /><label className="w">Texto (linha em branco separa os parágrafos)<textarea className="cp" name="text" rows={7} defaultValue={s.about.text} /></label></Form>
+  <h2>Contatos e horário</h2><Form acao={salvarConteudo}><G g="contact" /><C n="whatsapp" r="WhatsApp com 55 e DDD, só números" v={c.whatsapp} required /><C n="phone" r="Telefone exibido" v={c.phone} required /><C n="email" r="E-mail" v={c.email} type="email" required /><C n="instagram" r="Instagram, sem @" v={c.instagram} required /><C n="street" r="Rua e número" v={c.street} className="m" required /><C n="district" r="Bairro" v={c.district} /><C n="city" r="Cidade" v={c.city} /><C n="state" r="Estado" v={c.state} maxLength={2} /><C n="week" r="Segunda a sexta" v={c.week} placeholder="08:00-18:00" /><C n="saturday" r="Sábado" v={c.saturday} placeholder="08:00-17:00" /><C n="sunday" r="Domingo (vazio = fechado)" v={c.sunday} placeholder="09:00-13:00" /></Form>
+  <h2>Google e redes</h2><Form acao={salvarConteudo}><G g="seo" /><C n="title" r="Título no Google (até 70 letras)" v={s.seo.title} className="w" maxLength={70} /><label className="w">Descrição no Google (até 170 letras)<textarea className="cp" name="description" defaultValue={s.seo.description} maxLength={170} /></label></Form>
+  <h2>Medição de visitas</h2><Form acao={salvarConteudo}><G g="analytics" /><C n="ga4" r="Google Analytics" v={s.analytics.ga4} placeholder="G-XXXXXXX" /><C n="gtm" r="Google Tag Manager" v={s.analytics.gtm} placeholder="GTM-XXXXXX" /><C n="pixel" r="Meta Pixel" v={s.analytics.pixel} placeholder="Só números" /></Form></>; }

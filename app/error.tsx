@@ -1,0 +1,2 @@
+'use client';
+export default function E({ reset }: { reset: () => void }) { return <main className="faixa" style={{ minHeight: '100svh', display: 'grid', alignContent: 'center' }}><h1 className="gde">Algo falhou aqui</h1><p style={{ margin: '20px 0 28px', fontSize: 20 }}>Tente abrir de novo. Se continuar, fale pelo WhatsApp (21) 98991-6176.</p><p><button className="bt" onClick={reset}>Tentar de novo</button></p></main>; }

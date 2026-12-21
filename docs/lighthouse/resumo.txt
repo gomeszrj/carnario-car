@@ -1,0 +1,6 @@
+inicio-celular     desempenho 90 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.5 s CLS 0 TBT 400 ms peso 427KB
+estoque-celular    desempenho 93 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.2 s CLS 0 TBT 310 ms peso 376KB
+veiculo-celular    desempenho 91 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.7 s CLS 0 TBT 360 ms peso 448KB
+aluguel-celular    desempenho 93 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.7 s CLS 0 TBT 300 ms peso 251KB
+inicio-desktop     desempenho 100 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.4 s CLS 0 TBT 20 ms peso 426KB
+estoque-desktop    desempenho 100 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.3 s CLS 0 TBT 20 ms peso 625KB
