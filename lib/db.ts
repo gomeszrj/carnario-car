@@ -1,10 +1,13 @@
 import 'server-only';
 import postgres from 'postgres';
+import { conexao, DB_URL } from './db-url.mjs';
 const g = globalThis as unknown as { __sql?: postgres.Sql };
-export const hasDb = !!process.env.DATABASE_URL;
+export const hasDb = !!DB_URL;
 export function db() {
   if (!hasDb) throw new Error('DATABASE_URL não configurada');
-  return (g.__sql ??= postgres(process.env.DATABASE_URL!, { max: 5, prepare: false, idle_timeout: 20, connect_timeout: 8, onnotice: () => {} }));
+  if (g.__sql) return g.__sql;
+  const { url, ssl } = conexao();
+  return (g.__sql = postgres(url, { ssl, max: 5, prepare: false, idle_timeout: 20, connect_timeout: 8, onnotice: () => {} }));
 }
 /** Limita tentativas por chave em janelas fixas. Devolve false quando passou do limite. */
 export async function allow(key: string, max: number, seconds: number) {

@@ -4,7 +4,7 @@ Entre em `/admin` com seu e-mail e senha. Toda alteração salva aparece no site
 
 **Cadastrar um carro.** Veículos > Cadastrar veículo. Preencha marca, modelo, ano e preço, salve e envie as fotos. Mude a situação para "No site" quando estiver pronto. "Pré-visualizar" mostra a ficha antes de publicar.
 
-**Colocar o carro no pátio 3D.** Tire uma foto do carro inteiro, sem cortar para-choque nem rodas. Recorte o fundo (no iPhone, segure o dedo sobre o carro na foto; no Android, use o recorte do Google Fotos ou da Galeria) e salve como PNG. Envie com o tipo "Recorte com fundo transparente" e marque "Mostrar no passeio".
+**Colocar o carro no pátio 3D.** Marque “Mostrar no passeio 3D da página inicial” e salve. Entram os 9 primeiros marcados (7 no celular). O pátio usa a foto principal inteira, sem recorte. Para ficar bonito: celular em pé e reto, na altura do farol, a uns 4 metros, carro inteiro no quadro e sem outros carros na frente.
 
 **Vendeu?** Toque em Vendido. O carro sai do estoque e o endereço dele continua funcionando, marcado como vendido.
 

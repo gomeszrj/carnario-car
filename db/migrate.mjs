@@ -10,7 +10,7 @@ if (!n && !s) {
   await sql.begin(async tx => {
     for (const { photos, ...v } of seed.vehicles) {
       const [row] = await tx`insert into vehicles ${tx(v)} returning id`;
-      await tx`insert into photos ${tx(photos.map((p, i) => ({ depth: null, ...p, vehicle_id: row.id, position: i })))}`;
+      await tx`insert into photos ${tx(photos.map((p, i) => ({ ...p, vehicle_id: row.id, position: i })))}`;
     }
     for (const r of seed.rentals) await tx`insert into rentals ${tx({ ...r, tiers: tx.json(r.tiers) })}`;
     await tx`insert into faqs ${tx(seed.faqs)}`;

@@ -3,7 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import sharp from 'sharp';
 import { z } from 'zod';
-import { audit, checkPassword, endSession, hashPassword, ipKey, requireUser, startSession } from './auth';
+import { audit, checkPassword, endSession, hashPassword, ipKey, requireUser, sha, startSession } from './auth';
 import { allow, db, hasDb } from './db';
 import { CATEGORIES } from './format';
 export type Estado = { ok?: string; erro?: string } | null;
@@ -21,6 +21,20 @@ export async function entrar(_: Estado, f: FormData): Promise<Estado> {
   // compara sempre, para o tempo de resposta não revelar se o e-mail existe
   const certo = await checkPassword(senha, u?.password_hash ?? await (falsa ??= hashPassword('senha-que-ninguem-usa'))); if (!u || !certo) return ruim;
   await startSession(u.id); redirect('/admin');
+}
+export async function aceitarConvite(_: Estado, f: FormData): Promise<Estado> {
+  if (!hasDb) return { erro: 'O banco de dados ainda não foi configurado.' };
+  if (!await allow('convite:' + await ipKey(), 15, 900)) return { erro: 'Muitas tentativas. Espere 15 minutos.' };
+  const p = z.object({ convite: z.string().regex(/^[\w-]{43}$/), name: txt(80).min(2), email: z.email().transform(s => s.toLowerCase()), senha: z.string().max(200), repete: z.string() }).safeParse(Object.fromEntries(f)); if (!p.success) return erro(p.error);
+  if (p.data.senha.length < 10) return { erro: 'A senha precisa de pelo menos 10 caracteres.' }; if (p.data.senha !== p.data.repete) return { erro: 'As duas senhas não são iguais.' };
+  const hash = await hashPassword(p.data.senha);
+  const r = await db().begin(async sql => {
+    if ((await sql`select 1 from users where email = ${p.data.email}`).length) return 'email';
+    const [c] = await sql`delete from invites where token_hash = ${sha(p.data.convite)} and expires_at > now() returning role`; if (!c) return 'convite';
+    const [u] = await sql`insert into users (name, email, role, password_hash) values (${p.data.name}, ${p.data.email}, ${c.role}, ${hash}) returning id`; return { id: u.id as string };
+  });
+  if (r === 'email') return { erro: 'Já existe alguém com esse e-mail.' }; if (r === 'convite') return { erro: 'Este convite já foi usado ou venceu.' };
+  await startSession(r.id); redirect('/admin');
 }
 export async function sair() { await endSession(); redirect('/admin/entrar'); }
 
@@ -47,7 +61,7 @@ export async function alternar(f: FormData) { const u = await requireUser(), t =
 export async function excluirItem(f: FormData) { const u = await requireUser(), t = z.enum(['aluguel', 'perguntas', 'depoimentos']).parse(f.get('tabela')), id = uuid(f), sql = db(); await sql`delete from ${sql(TAB[t])} where id = ${id}`; await audit(u, 'excluiu', t, id); publica(); }
 
 export async function enviarFotos(_: Estado, f: FormData): Promise<Estado> {
-  const u = await requireUser(), id = uuid(f), kind = f.get('kind') === 'recorte' ? 'recorte' : 'foto', arq = f.getAll('fotos').filter((x): x is File => x instanceof File && x.size > 0); if (!arq.length) return { erro: 'Escolha pelo menos uma foto.' }; if (arq.length > 10) return { erro: 'Envie até 10 fotos por vez.' };
+  const u = await requireUser(), id = uuid(f), arq = f.getAll('fotos').filter((x): x is File => x instanceof File && x.size > 0); if (!arq.length) return { erro: 'Escolha pelo menos uma foto.' }; if (arq.length > 10) return { erro: 'Envie até 10 fotos por vez.' };
   const sql = db(); let n = 0;
   for (const a of arq) {
     if (a.size > 12e6) return { erro: `${a.name}: a foto passa de 12 MB.` };
@@ -56,7 +70,7 @@ export async function enviarFotos(_: Estado, f: FormData): Promise<Estado> {
       const b = Buffer.from(await a.arrayBuffer()), im = sharp(b, { limitInputPixels: 6e7, failOn: 'error' }).rotate(); const mt = await sharp(b).metadata(); if (!['jpeg', 'png', 'webp', 'heif', 'avif'].includes(mt.format || '')) throw new Error('formato');
       const g = await im.clone().resize(1400, 1400, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer({ resolveWithObject: true }), p = await im.clone().resize(480, 640, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 74 }).toBuffer();
       const [m1] = await sql`insert into media (mime, bytes) values ('image/webp', ${g.data}) returning id`, [m2] = await sql`insert into media (mime, bytes) values ('image/webp', ${p}) returning id`;
-      await sql`insert into photos (vehicle_id, kind, url, small, width, height, position) values (${id}, ${kind}, ${'/media/' + m1.id}, ${'/media/' + m2.id}, ${g.info.width}, ${g.info.height}, (select coalesce(max(position), -1) + 1 from photos where vehicle_id = ${id}))`; n++;
+      await sql`insert into photos (vehicle_id, url, small, width, height, position) values (${id}, ${'/media/' + m1.id}, ${'/media/' + m2.id}, ${g.info.width}, ${g.info.height}, (select coalesce(max(position), -1) + 1 from photos where vehicle_id = ${id}))`; n++;
     } catch { return { erro: `${a.name}: não é uma imagem válida (use JPG, PNG ou WebP).` }; }
   }
   await audit(u, 'enviou fotos', 'veículo', id); publica(); return { ok: n === 1 ? 'Foto enviada.' : `${n} fotos enviadas.` };

@@ -13,8 +13,7 @@ Data: 21/12/2026
 
 ## 2. O que mudou
 
-- Pátio 3D com 25 carros reais: recorte da própria foto e relevo calculado dela. O cenário usa o muro amarelo da loja. Nenhum carro foi desenhado.
-- Fusca, Lancer, F4000 e Fazer aparecem com a foto inteira, porque a foto corta o veículo ou tem outros grudados.
+- Pátio 3D com os 29 veículos reais: a foto inteira de cada um aparece num painel iluminado, em pé no pátio. A imagem não é recortada nem deformada. O cenário usa o muro amarelo da loja.
 - Página própria para cada veículo, com proposta, troca e compartilhamento.
 - Busca, filtros, categorias, aluguel por caução, venda do usado, perguntas e privacidade.
 - Painel com estoque, fotos, promoções, pedidos, textos, contatos, SEO, medição e equipe.
@@ -25,19 +24,19 @@ Data: 21/12/2026
 Lighthouse 13, produção local, celular simulado com rede e processador lentos:
 
 ```
-inicio-celular     desempenho 90 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.5 s CLS 0 TBT 400 ms peso 427KB
-estoque-celular    desempenho 93 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.2 s CLS 0 TBT 310 ms peso 376KB
-veiculo-celular    desempenho 91 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.7 s CLS 0 TBT 360 ms peso 448KB
-aluguel-celular    desempenho 93 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.7 s CLS 0 TBT 300 ms peso 251KB
-inicio-desktop     desempenho 100 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.4 s CLS 0 TBT 20 ms peso 426KB
-estoque-desktop    desempenho 100 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.3 s CLS 0 TBT 20 ms peso 625KB
+inicio-celular     desempenho 94 acessibilidade 100 boas práticas 100 SEO 100 | LCP 2.4 s CLS 0 TBT 220 ms peso 554KB
+estoque-celular    desempenho 95 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.6 s CLS 0 TBT 260 ms peso 465KB
+veiculo-celular    desempenho 90 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.7 s CLS 0 TBT 410 ms peso 466KB
+aluguel-celular    desempenho 93 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.9 s CLS 0 TBT 330 ms peso 252KB
+inicio-desktop     desempenho 100 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.5 s CLS 0 TBT 50 ms peso 584KB
+estoque-desktop    desempenho 100 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.3 s CLS 0 TBT 10 ms peso 868KB
 ```
 
 **Limite desta medição:** a máquina de teste não tem placa de vídeo. Nesse caso o site escolhe a versão leve, sem 3D, e foi ela que recebeu as notas. O 3D foi testado em funcionamento e em imagem, mas a fluidez (60 quadros) e o INP precisam ser conferidos em celular e computador reais. Forçando o 3D sem placa de vídeo, a nota da página inicial caiu para 61, e por isso existe a proteção automática.
 
 ## 4. Testes
 
-20 testes automáticos, todos aprovados (`tests/`), no Chromium: 12 páginas em celular, tablet, desktop e ultrawide; links; redirecionamentos; filtros; proposta gravada no banco; passeio 3D; login; cadastro, foto, promoção, venda e exclusão de veículo; permissões; limites contra abuso. Acessibilidade WCAG 2.1 AA verificada com axe nas 12 páginas.
+22 testes automáticos, todos aprovados (`tests/`), no Chromium: 12 páginas em celular, tablet, desktop e ultrawide; links; redirecionamentos; filtros; proposta gravada no banco; passeio 3D; login; cadastro, foto, promoção, venda e exclusão de veículo; permissões; limites contra abuso. Acessibilidade WCAG 2.1 AA verificada com axe nas 12 páginas.
 
 Não testado: Safari e Firefox, aparelhos físicos, envio real de mensagem no WhatsApp, Google Analytics, Tag Manager e Pixel (faltam os códigos da loja).
 
@@ -65,7 +64,7 @@ Título, descrição, endereço canônico e imagem de compartilhamento por pági
 | Homologação e produção com painel | conta na Vercel |
 | Domínio e SSL | domínio escolhido pela loja |
 | Demais fotos de cada carro | envio pelo painel (veio só a primeira de cada anúncio) |
-| Foto inteira de Fusca, Lancer, F4000 e Fazer | nova foto, para entrarem no pátio 3D |
+| Fotos melhores de cada carro | fotos novas: celular em pé e reto, carro inteiro, sem outros na frente |
 | Fotos do aluguel | loja (o site antigo bloqueou quatro das cinco) |
 | Depoimentos, parceiros, antes e depois | não existe material no site original; nada foi inventado |
 | Texto de privacidade | revisão de um advogado |

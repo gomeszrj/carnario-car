@@ -3,9 +3,9 @@
 Você precisa de três contas: GitHub, Supabase (banco) e Vercel (hospedagem).
 
 1. **GitHub.** Crie um repositório privado e envie este projeto: `git remote add origin ENDERECO` e `git push -u origin main`.
-2. **Supabase.** Crie um projeto na região São Paulo. Em Connect, copie a conexão Transaction pooler.
-3. **Tabelas e acesso.** No computador, preencha `.env.local` com a conexão e rode `npm run db:migrate` e `npm run admin:create`.
-4. **Vercel.** Importe o repositório e cadastre as variáveis de `.env.example`: `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `APP_SECRET`. Publique. O endereço gerado serve de homologação.
+2. **Vercel.** Importe o repositório. Não precisa preencher nada: `vercel.json` já define São Paulo e o comando de build. Sem banco, o site público abre com o conteúdo inicial e o painel fica desativado.
+3. **Banco.** Na Vercel, em Storage, conecte o banco Supabase ao projeto. A variável `POSTGRES_URL` é criada sozinha. Também funciona cadastrar `DATABASE_URL` à mão. Publique de novo: o build cria as tabelas e carrega o estoque inicial, sem apagar o que já existir.
+4. **Primeiro acesso.** O dono recebe um link de convite (`/admin/convite/...`), que vale uma vez, e cria a própria senha. Alternativa no computador: `npm run admin:create`.
 5. **Conferir.** Abra o site, envie uma proposta de teste, veja se ela chega em `/admin/pedidos` e apague.
 6. **Domínio.** Em Settings > Domains, adicione o domínio e siga os registros indicados. O certificado SSL é automático. Atualize `NEXT_PUBLIC_SITE_URL` e publique de novo.
 7. **Google.** No Search Console, adicione o domínio e envie `/sitemap.xml`. Atualize o link no Perfil da Empresa no Google e na bio do Instagram.

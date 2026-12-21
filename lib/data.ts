@@ -5,7 +5,7 @@ import seed from '@/db/seed.json';
 import type { Faq, Rental, Settings, Testimonial, Vehicle } from './types';
 
 const base = seed as unknown as { vehicles: Omit<Vehicle, 'id'>[]; rentals: Omit<Rental, 'id' | 'active'>[]; faqs: Omit<Faq, 'id' | 'active'>[]; settings: Settings };
-const photosJson = `coalesce((select json_agg(json_build_object('id',p.id,'kind',p.kind,'url',p.url,'small',p.small,'depth',p.depth,'width',p.width,'height',p.height) order by p.position) from photos p where p.vehicle_id = v.id), '[]') as photos`;
+const photosJson = `coalesce((select json_agg(json_build_object('id',p.id,'kind',p.kind,'url',p.url,'small',p.small,'focus',p.focus,'width',p.width,'height',p.height) order by p.position) from photos p where p.vehicle_id = v.id), '[]') as photos`;
 
 /** Sem banco configurado, o site mostra o conteúdo inicial. */
 export const getVehicles = cache(async (all = false): Promise<Vehicle[]> => {

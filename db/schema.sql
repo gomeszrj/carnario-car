@@ -4,6 +4,7 @@ create table if not exists users (
   password_hash text not null, role text not null default 'editor' check (role in ('admin','editor')), active boolean not null default true, created_at timestamptz not null default now());
 create table if not exists sessions (
   token_hash text primary key, user_id uuid not null references users(id) on delete cascade, expires_at timestamptz not null, created_at timestamptz not null default now());
+create table if not exists invites (token_hash text primary key, role text not null default 'admin' check (role in ('admin','editor')), expires_at timestamptz not null, created_at timestamptz not null default now());
 create table if not exists vehicles (
   id uuid primary key default gen_random_uuid(), slug text not null unique check (slug ~ '^[a-z0-9-]{2,80}$'), brand text not null, name text not null, version text,
   year int not null check (year between 1900 and 2100), model_year text, price int not null check (price >= 0), promo_price int check (promo_price > 0),
@@ -16,6 +17,7 @@ create table if not exists media (
 create table if not exists photos (
   id uuid primary key default gen_random_uuid(), vehicle_id uuid not null references vehicles(id) on delete cascade, kind text not null default 'foto' check (kind in ('foto','recorte')),
   url text not null, small text not null, depth text, width int not null, height int not null, position int not null default 0);
+alter table photos add column if not exists focus real not null default 0.56;
 create index if not exists photos_vehicle on photos (vehicle_id, position);
 create table if not exists rentals (
   id uuid primary key default gen_random_uuid(), name text not null, year int not null, info text not null default '', tiers jsonb not null, active boolean not null default true, position int not null default 0);
@@ -31,6 +33,6 @@ create table if not exists audit_log (id bigserial primary key, user_id uuid ref
 
 -- Só o servidor do site (dono das tabelas) acessa os dados. Sem políticas, a API pública do Supabase não lê nem grava nada.
 do $$ declare t text; begin
-  foreach t in array array['users','sessions','vehicles','media','photos','rentals','faqs','testimonials','settings','leads','rate_limits','audit_log'] loop
+  foreach t in array array['users','sessions','invites','vehicles','media','photos','rentals','faqs','testimonials','settings','leads','rate_limits','audit_log'] loop
     execute format('alter table %I enable row level security', t);
   end loop; end $$;

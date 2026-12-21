@@ -6,9 +6,10 @@ const csp = [
   "style-src 'self' 'unsafe-inline'", "font-src 'self'", "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com", "worker-src 'self' blob:"
 ].join('; ');
+const prod = process.env.VERCEL_PROJECT_PRODUCTION_URL, endereco = process.env.NEXT_PUBLIC_SITE_URL || (prod ? 'https://' + prod : '');
 const homolog = process.env.HOMOLOG === '1';
 const config: NextConfig = {
-  poweredByHeader: false, reactStrictMode: true, images: { unoptimized: true },
+  poweredByHeader: false, reactStrictMode: true, images: { unoptimized: true }, ...(endereco ? { env: { NEXT_PUBLIC_SITE_URL: endereco } } : {}),
   ...(homolog ? { assetPrefix: '.', distDir: '.next-homolog' } : {}),
   experimental: { serverActions: { bodySizeLimit: '12mb' }, inlineCss: !homolog },
   async headers() {
@@ -17,7 +18,7 @@ const config: NextConfig = {
         { key: 'Content-Security-Policy', value: csp }, { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
         { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'X-Frame-Options', value: 'DENY' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }, { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' } ] },
-      { source: '/:dir(foto|recorte|prof|fonts)/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      { source: '/:dir(foto|fonts)/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] }
     ];
   },

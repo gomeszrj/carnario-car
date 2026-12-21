@@ -1,4 +1,4 @@
-export type Photo = { id?: string; kind: 'foto' | 'recorte'; url: string; small: string; depth?: string | null; width: number; height: number };
+export type Photo = { id?: string; kind: 'foto'; url: string; small: string; focus?: number; width: number; height: number };
 export type Vehicle = { id: string; slug: string; brand: string; name: string; version: string | null; year: number; model_year: string | null; price: number; promo_price: number | null; fuel: string | null; gear: string | null; km: number | null; options: string | null; note: string | null; entry: number | null; category: string; status: 'ativo' | 'vendido' | 'oculto'; featured: boolean; position: number; updated_at?: string; photos: Photo[] };
 export type Rental = { id: string; name: string; year: number; info: string; tiers: { deposit: number; week: number }[]; active: boolean; position: number };
 export type Faq = { id: string; question: string; answer: string; active: boolean; position: number };
