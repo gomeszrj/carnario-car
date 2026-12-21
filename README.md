@@ -1,6 +1,6 @@
 # Canário Car
 
-Site da loja com pátio 3D feito das fotos reais dos carros, banco de dados e painel administrativo.
+Vitrine de seminovos com busca, propostas, aluguel, avaliação de usados e painel de atendimento.
 
 ## Rodar no computador
 
@@ -27,11 +27,13 @@ Painel: `/admin`
 |---|---|
 | `app/(site)` | páginas públicas |
 | `app/admin` | painel |
-| `three/palco.ts` | cena 3D: muro, piso, luz, câmera e carros |
-| `components/CenaPatio.tsx` | liga a cena à rolagem (GSAP ScrollTrigger) |
+| `components/` | galeria, filtros, proposta, formulários |
+| `lib/filtro.ts` | regras da busca do estoque |
+| `lib/papeis.ts` | o que cada perfil pode fazer |
 | `lib/acoes.ts` | tudo que o painel grava, com validação e permissão |
 | `lib/data.ts` | leitura do banco |
-| `db/` | esquema, carga inicial, backup |
+| `db/` | migrações com volta, carga inicial, backup e restauração |
+| `docs/v2/RELATORIO.md` | decisões, testes e pendências |
 | `tests/` | testes automáticos |
 
 ## Comandos
