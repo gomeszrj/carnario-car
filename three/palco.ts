@@ -85,7 +85,10 @@ export function criarPalco(canvas: HTMLCanvasElement, op: Opcoes) {
   let W = 1, H = 1, asp = 1, dpr = 1, prog = 0, p = 0, dia = 0, tempo = 0, entrada = 0, vivo = true, visivel = true, raf = 0, px = 0, py = 0, mx = 0, my = 0, vento = 0, giro = 0, giroA = 0, lento = .016, amostras = 0, ult = 0, camX = 0, fila = 0, pontoNdc = new Vector3();
   const TAN = Math.tan(cam.fov * Math.PI / 360), CX = 1.16, CY = 1.5, centro = (percurso - 1) * PASSO + 9; let col = 10, lin = 3, vagas: { x: number; y: number; z: number; ry: number; s: number }[] = [];
   const arruma = () => { const n = Math.min(itens.length, 40); col = asp < .7 ? 5 : asp < 1.2 ? 6 : 10; lin = Math.ceil(n / col); vagas = itens.slice(0, n).map((it, i) => { const l = Math.floor(i / col), c = i % col, nl = Math.min(col, n - l * col), k = c - (nl - 1) / 2; const s = Math.min(1.04 / it.w, 1.39 / it.h); return { x: centro + k * CX, y: .3 + (lin - 1 - l) * CY + (1.39 - it.h * s) / 2, z: .5 + k * k * (asp < 1.2 ? 0 : .035), ry: asp < 1.2 ? 0 : -k * .055, s }; }); };
-  const tamanho = () => { const b = canvas.parentElement!.getBoundingClientRect(); W = Math.max(1, b.width); H = Math.max(1, b.height); asp = W / H; r.setPixelRatio(dpr); r.setSize(W, H, false); cam.aspect = asp; cam.updateProjectionMatrix(); uD.uPx.value = dpr * H / 700; arruma(); };
+  const zona = { c: .585, h: .46 };
+  const tamanho = () => { const b = canvas.parentElement!.getBoundingClientRect(); W = Math.max(1, b.width); H = Math.max(1, b.height); asp = W / H; r.setPixelRatio(dpr); r.setSize(W, H, false); cam.aspect = asp; cam.updateProjectionMatrix(); uD.uPx.value = dpr * H / 700; arruma();
+    // no celular, a foto da abertura ocupa só o espaço livre entre o texto e os botões
+    const tela = canvas.parentElement!, t = tela.querySelector<HTMLElement>('.abre p'), bs = tela.querySelector<HTMLElement>('.abre .bts'), bloco = tela.querySelector<HTMLElement>('.abre'); if (t && bs && bloco) { const y0 = bloco.offsetTop + t.offsetTop + t.offsetHeight + 16, y1 = bloco.offsetTop + bs.offsetTop - 26; if (y1 - y0 > 80) { zona.h = (y1 - y0) / H; zona.c = (y0 + y1) / 2 / H; } } };
   dpr = Math.min(devicePixelRatio || 1, forte ? 2 : 1.5); const ro = new ResizeObserver(tamanho); ro.observe(canvas.parentElement!); tamanho();
   const io = new IntersectionObserver(e => { visivel = e[0].isIntersecting; }); io.observe(canvas);
 
@@ -95,10 +98,10 @@ export function criarPalco(canvas: HTMLCanvasElement, op: Opcoes) {
     let q = clamp((p - .10) / .70) * seg; const base = Math.floor(q); q = Math.min(seg, base + ss(.14, .86, q - base));
     const fimT = patio ? ss(.82, .96, p) : 0, abre = patio ? 1 - ss(0, .09, p) : 0; dia = damp(dia, patio ? ss(.83, .94, p) : 0, 6, dt); u.uDia.value = dia;
     const xw = q * PASSO; camX = xw + (centro - xw) * fimT;
-    const d0 = port ? Math.max(3.3 / .78 * .75 / (2 * TAN * asp), patio ? 9 : 9.8) : patio ? 8.9 : 8.6, dF = Math.max((col * CX + .5) / (2 * TAN * asp), lin * CY / (port ? .6 : .58) / (2 * TAN)) + .8, d = d0 + (dF - d0) * fimT + abre * (port ? 1.9 : .5);
+    const d0 = port ? Math.max(3.3 / .78 * .75 / (2 * TAN * asp), patio ? 9 : 9.8) : patio ? 8.9 : 8.6, dF = Math.max((col * CX + .5) / (2 * TAN * asp), lin * CY / (port ? .6 : .58) / (2 * TAN)) + .8, d = d0 + (dF - d0) * fimT + abre * (port ? Math.max(0, 3.6 / zona.h / (2 * TAN) - d0) : .5);
     const alvo = 1.72 + (.3 + lin * CY / 2 - 1.72) * fimT; cam.position.set(camX + mx * .55, alvo + .22 + my * .22, d); cam.lookAt(camX + mx * .08, alvo, 0);
-    const ox = (port ? 0 : patio ? -.2 : -.17) * (1 - fimT), oy = (port ? (patio ? .085 - .175 * abre : .075) : .0) * (1 - fimT) - (port ? .085 : .125) * fimT; cam.setViewOffset(W, H, ox * W, oy * H, W, H);
-    const lx = camX + (port ? 0 : .3) + mx * 3 + Math.sin(tempo * .35) * .4; u.uLight.value.set(lx, 2.3 + my * 1.3, 2.7); u.uFoco.value = camX; u.uVe.value = ss(0, .5, entrada); band.position.y = (port ? 2.9 : .75) + fimT * 9;
+    const ox = (port ? 0 : patio ? -.2 : -.17) * (1 - fimT), oy = (port ? (patio ? .085 + (.5 - zona.c - .085) * abre : .075) : .0) * (1 - fimT) - (port ? .085 : .125) * fimT; cam.setViewOffset(W, H, ox * W, oy * H, W, H);
+    const lx = camX + (port ? 0 : .3) + mx * 3 + Math.sin(tempo * .35) * .4; u.uLight.value.set(lx, 2.3 + my * 1.3, 2.7); u.uFoco.value = camX; u.uVe.value = ss(0, .5, entrada); band.position.y = (port ? 2.9 + abre * 2 : .75) + fimT * 9;
     pontoNdc.set(camX + mx * 3.4 * Math.max(.6, asp) * .62 + (port ? 0 : .9), 1.4 + my * 1.6, 0); uD.uM.value.copy(pontoNdc); uD.uCx.value = camX; uB.uP.value.set(pontoNdc.x, 0, vento);
     const pisca = entrada < .42 ? 0 : entrada < .47 ? .7 : entrada < .53 ? .12 : ss(.53, .8, entrada);
     itens.forEach((it, i) => {
