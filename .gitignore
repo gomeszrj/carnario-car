@@ -11,3 +11,4 @@ next-env.d.ts
 .next-homolog
 homolog
 .envio/
+docs/lighthouse/*.json
