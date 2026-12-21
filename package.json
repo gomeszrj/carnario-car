@@ -14,18 +14,16 @@
     "db:migrate": "node --env-file-if-exists=.env.local db/migrate.mjs",
     "admin:create": "node --env-file-if-exists=.env.local db/create-admin.mjs",
     "backup": "node --env-file-if-exists=.env.local db/backup.mjs",
-    "test": "playwright test",
-    "homolog": "node scripts/homolog.mjs"
+    "restore": "node --env-file-if-exists=.env.local db/restore.mjs",
+    "test": "playwright test"
   },
   "dependencies": {
-    "gsap": "^3.15.1",
     "next": "^16.5.3",
     "postgres": "^4.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
     "sharp": "^0.35.6",
-    "three": "^0.180.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -34,7 +32,6 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.180.0",
     "lighthouse": "^13.9.1",
     "typescript": "^5.9.3"
   }

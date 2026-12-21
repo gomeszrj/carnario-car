@@ -1,19 +1,27 @@
 'use client';
-import { useState } from 'react';
-import { brl, full, price } from '@/lib/format';
+import { useRouter } from 'next/navigation';
+import { useId, useState } from 'react';
+import { brl, centavos, full, link, price, reais, SITE } from '@/lib/format';
 import type { Vehicle } from '@/lib/types';
-import { Pedido } from './Pedido';
-const t = (n: number) => brl(n).replace('\u00a0', ' ');
-export function Proposta({ v, whats }: { v: Vehicle; whats: string }) {
-  const p = price(v), [e, setE] = useState(v.entry ?? Math.round(p * .3 / 500) * 500), [tr, setTr] = useState(false);
-  return <div className="cx"><h2>Monte sua proposta</h2><label>Entrada: <output>{brl(Math.min(e, p))}</output><input type="range" min={0} max={p} step={500} value={e} onChange={x => setE(+x.target.value)} /></label>
-    <div className="res2"><span>Restante a combinar</span><b>{brl(Math.max(0, p - e))}</b></div>
-    <Pedido kind="compra" whats={whats} botao="Enviar proposta" className="par" detalhes={f => ({ veiculo: full(v), slug: v.slug, preco: t(p), entrada: t(e), restante: t(p - e), ...(tr ? { troca: String(f.get('troca') || 'sim') } : {}) })}
-      mensagem={f => `Olá! Sou ${f.get('name')} e tenho interesse no ${full(v)}, anunciado por ${t(p)}.\nEntrada: ${t(e)}\nRestante a combinar: ${t(p - e)}${tr ? `\nTenho um usado para troca: ${f.get('troca') || 'a combinar'}` : ''}\nPodem fazer uma simulação?`}>
-      <label className="ck w"><input type="checkbox" checked={tr} onChange={x => setTr(x.target.checked)} /><span>Tenho um usado para dar na troca</span></label>{tr && <label className="w">Qual carro?<input className="cp" name="troca" placeholder="Ex.: Gol 2012, completo" maxLength={120} /></label>}
-    </Pedido></div>;
-}
-export function Compartilhar({ titulo }: { titulo: string }) {
-  const [ok, setOk] = useState(false);
-  return <button className="bt v" onClick={async () => { try { if (navigator.share) await navigator.share({ title: titulo, url: location.href }); else { await navigator.clipboard.writeText(location.href); setOk(true); setTimeout(() => setOk(false), 2200); } } catch {} }}>{ok ? 'Link copiado' : 'Compartilhar'}</button>;
+import { Campo, Envio, Texto } from './Envio';
+type M = 'avista' | 'promissoria' | 'financiamento' | 'livre';
+/** Cada forma de pagamento tem a própria regra. O servidor confere tudo de novo com o cadastro do veículo. */
+export function Proposta({ v, whats, livre }: { v: Vehicle; whats: string; livre: boolean }) {
+  const p = price(v), rota = useRouter(), id = useId(), tem = (k: string) => v.payments.find(o => o.kind === k), opcoes: [M, string, string][] = [['avista', 'À vista', 'Pelo preço anunciado'], ...(tem('promissoria') ? [['promissoria', 'Promissória', 'Direto com a loja'] as [M, string, string]] : []), ...(tem('financiamento') ? [['financiamento', 'Financiamento', 'Sujeito a avaliação'] as [M, string, string]] : []), ...(livre ? [['livre', 'Proposta livre', 'Diga quanto tem de entrada'] as [M, string, string]] : [])];
+  const [m, setM] = useState<M>(tem('promissoria') ? 'promissoria' : 'avista'), regra = tem(m), ref = regra?.entry_cents ?? 0, trava = regra?.entry_rule === 'fixa', min = regra && (regra.entry_rule === 'minimo' || regra.entry_rule === 'a_confirmar') ? ref : 0;
+  const [e, setE] = useState(tem('promissoria')?.entry_cents ?? Math.round(p * .3 / 50000) * 50000), [t, setT] = useState(() => brl(e).slice(3)), [troca, setTroca] = useState(false);
+  const muda = (c: number) => { setE(c); setT(brl(c).slice(3)); }, escolhe = (x: M) => { setM(x); const o = tem(x); if (o?.entry_cents && (o.entry_rule === 'fixa' || e < o.entry_cents)) muda(o.entry_cents); }, comEntrada = m !== 'avista';
+  const nota = m === 'avista' ? 'O valor final e a forma de pagamento são confirmados com a loja.' : m === 'livre' ? 'A loja analisa a proposta e responde. Enviar não garante a aceitação.' : m === 'financiamento' ? 'Depende de avaliação. O site não calcula taxa nem parcela.' : !ref ? 'O valor da entrada é combinado com a loja.' : { minimo: `Entrada mínima de ${brl(ref)}. O saldo é combinado com a loja.`, fixa: `A entrada deste veículo é de ${brl(ref)}. O saldo é combinado com a loja.`, sugestao: `Entrada sugerida de ${brl(ref)}. O saldo é combinado com a loja.`, a_confirmar: `Entrada anunciada de ${brl(ref)}. O saldo é combinado com a loja.` }[regra!.entry_rule];
+  const erroEntrada = (): Record<string, string> => { if (!comEntrada) return {}; const c = centavos(t); if (c === null) return { entrada: 'Digite um valor, como 12.500 ou 12.500,50.' }; if (c > p) return { entrada: `A entrada não pode passar de ${brl(p)}.` }; if (c < min) return { entrada: regra?.entry_rule === 'minimo' ? `A entrada mínima é de ${brl(min)}.` : `A entrada anunciada é de ${brl(min)}.${livre ? ' Para oferecer menos, escolha proposta livre.' : ''}` }; return {}; };
+  const nomeM = opcoes.find(o => o[0] === m)![1], us = (f: FormData) => ['t_marca', 't_modelo', 't_ano'].map(k => f.get(k)).join(' ');
+  return <div className="prop"><fieldset className="modos"><legend>Como você quer pagar?</legend>{opcoes.map(([k, n, d]) => <label key={k}><input type="radio" name={id} checked={m === k} onChange={() => escolhe(k)} /><span><b>{n}</b><small>{d}</small></span></label>)}</fieldset>
+    <div className="conta"><dl><div><dt>Preço</dt><dd>{brl(p)}</dd></div>{comEntrada && <><div><dt>Entrada</dt><dd>{brl(Math.min(e, p))}</dd></div><div className="tot"><dt>Saldo a combinar</dt><dd>{brl(Math.max(0, p - e))}</dd></div></>}</dl><p>{nota}{regra?.note && ` ${regra.note}`}</p></div>
+    <Envio kind="compra" whats={whats} botao="Revisar proposta" depois="A loja vai responder pelo telefone informado. O veículo só fica reservado depois da confirmação dela." valida={erroEntrada} aoRecusar={r => { if (r.codigo === 'preco' || r.codigo === 'indisponivel') rota.refresh(); }}
+      dados={f => ({ slug: v.slug, modalidade: m, visto: p, entrada: comEntrada ? centavos(t) : null, obs: f.get('obs') || '', troca: troca ? { marca: f.get('t_marca'), modelo: f.get('t_modelo'), ano: f.get('t_ano'), km: f.get('t_km') || '', obs: f.get('t_obs') || '' } : null })}
+      resumo={f => [['Veículo', full(v)], ['Preço', brl(p)], ['Pagamento', nomeM], ...(comEntrada ? [['Entrada', brl(centavos(t) ?? 0)], ['Saldo a combinar', brl(p - (centavos(t) ?? 0))]] as [string, string][] : []), ...(troca ? [['Usado na troca', us(f)]] as [string, string][] : [])]}
+      mensagem={f => `Olá! Sou ${f.get('name') || ''} e tenho interesse no ${full(v)}, anunciado por ${reais(p)}.\nPagamento: ${nomeM}${comEntrada ? `\nEntrada: ${reais(e)}\nSaldo a combinar: ${reais(p - e)}` : ''}${troca ? `\nUsado na troca: ${us(f)}` : ''}\n${SITE}${link(v)}`}>
+      {comEntrada && <div className="w entrada"><Campo n="entrada" r="Valor da entrada (R$)" inputMode="decimal" value={t} readOnly={trava} onChange={x => { setT(x.target.value); const c = centavos(x.target.value); if (c !== null) setE(Math.min(c, p)); }} onBlur={() => { const c = centavos(t); if (c !== null) setT(brl(c).slice(3)); }} />{!trava && <input type="range" aria-label="Ajustar a entrada" min={min} max={p} step={10000} value={Math.min(Math.max(e, min), p)} aria-valuetext={brl(e)} onChange={x => muda(+x.target.value)} />}</div>}
+      <label className="ck w"><input type="checkbox" checked={troca} onChange={x => setTroca(x.target.checked)} /><span>Tenho um usado para dar na troca</span></label>
+      {troca && <fieldset className="w sub"><legend>Seu usado</legend><Campo n="t_marca" r="Marca" maxLength={40} /><Campo n="t_modelo" r="Modelo" maxLength={60} /><Campo n="t_ano" r="Ano" inputMode="numeric" maxLength={9} /><Campo n="t_km" r="Quilometragem" opcional inputMode="numeric" maxLength={12} /><Texto n="t_obs" r="Estado e detalhes" opcional className="w" rows={2} maxLength={300} /><p className="w nota">O valor do usado é definido na avaliação da loja.</p></fieldset>}
+      <Texto n="obs" r="Quer dizer mais alguma coisa?" opcional className="w" rows={2} maxLength={600} /></Envio></div>;
 }

@@ -1,7 +1,12 @@
-import { Form } from '@/components/adm';
-import { Botao, C } from '@/components/adm-base';
-import { alternarPessoa, salvarPessoa, trocarSenha } from '@/lib/acoes';
+import { Form, Muda } from '@/components/adm';
+import { Botao, S } from '@/components/adm-base';
+import { alternarPessoa, convidar, linkSenha, mudarPapel } from '@/lib/acoes';
 import { requireUser } from '@/lib/auth';
 import { db } from '@/lib/db';
-export default async function P() { const u = await requireUser(), l = u.role === 'admin' ? await db()`select id, name, email, role, active from users order by created_at` : []; return <><h1>{u.role === 'admin' ? 'Equipe e senha' : 'Minha senha'}</h1><h2>Trocar minha senha</h2><Form acao={trocarSenha} botao="Trocar senha"><C n="atual" r="Senha atual" type="password" autoComplete="current-password" required /><C n="nova" r="Nova senha (10 caracteres ou mais)" type="password" autoComplete="new-password" required /></Form>
-  {u.role === 'admin' && <><h2>Pessoas com acesso</h2><div className="rola"><table className="tb"><tbody>{l.map(p => <tr key={p.id}><td><b>{p.name}</b><br /><span className="sub">{p.email}</span></td><td>{p.role === 'admin' ? 'Administrador' : 'Editor'}{!p.active && ', bloqueado'}</td><td>{p.id !== u.id && <Botao acao={alternarPessoa} campos={{ id: p.id }}>{p.active ? 'Bloquear' : 'Liberar'}</Botao>}</td></tr>)}</tbody></table></div><h2>Novo acesso</h2><Form acao={salvarPessoa} botao="Criar acesso"><C n="name" r="Nome" required /><C n="email" r="E-mail" type="email" required /><C n="senha" r="Senha inicial" type="password" autoComplete="new-password" required /><label>Permissão<select className="cp" name="role"><option value="editor">Editor: estoque, pedidos, aluguel e textos simples</option><option value="admin">Administrador: tudo</option></select></label></Form></>}</>; }
+import { PAPEIS, RESUMO } from '@/lib/papeis';
+import type { Papel } from '@/lib/types';
+export default async function P() {
+  const u = await requireUser('equipe'), l = await db()`select id, name, email, role, active from users order by active desc, created_at`, papeis = Object.entries(PAPEIS) as [Papel, string][];
+  return <><h1>Equipe</h1><p className="sub">Cada pessoa cria a própria senha pelo convite.</p><ul className="gente">{l.map(p => <li key={p.id}><div><b>{p.name}</b><p className="sub">{p.email}{!p.active && ', bloqueado'}</p></div>{p.id === u.id ? <p>{PAPEIS[p.role as Papel]} (você)</p> : <><Muda acao={mudarPapel} campos={{ id: p.id }} nome="role" valor={p.role} itens={papeis} rotulo={`Perfil de ${p.name}`} /><Botao acao={alternarPessoa} campos={{ id: p.id }} rotulo={`${p.active ? 'Bloquear' : 'Liberar'} ${p.name}`}>{p.active ? 'Bloquear' : 'Liberar'}</Botao>{p.active && <Form acao={linkSenha} botao="Link para nova senha" className="fml"><input type="hidden" name="id" value={p.id} /></Form>}</>}</li>)}</ul>
+    <h2>Convidar alguém</h2><Form acao={convidar} botao="Criar convite"><S n="role" r="Perfil" itens={papeis} v="vendedor" /></Form><h2>O que cada perfil faz</h2><dl className="papeis">{papeis.map(([k, n]) => <div key={k}><dt>{n}</dt><dd>{RESUMO[k]}</dd></div>)}</dl></>;
+}

@@ -7,11 +7,9 @@ const csp = [
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com", "worker-src 'self' blob:"
 ].join('; ');
 const prod = process.env.VERCEL_PROJECT_PRODUCTION_URL, endereco = process.env.NEXT_PUBLIC_SITE_URL || (prod ? 'https://' + prod : '');
-const homolog = process.env.HOMOLOG === '1';
 const config: NextConfig = {
   poweredByHeader: false, reactStrictMode: true, images: { unoptimized: true }, ...(endereco ? { env: { NEXT_PUBLIC_SITE_URL: endereco } } : {}),
-  ...(homolog ? { assetPrefix: '.', distDir: '.next-homolog' } : {}),
-  experimental: { serverActions: { bodySizeLimit: '12mb' }, inlineCss: !homolog },
+  experimental: { serverActions: { bodySizeLimit: '12mb' }, inlineCss: true },
   async headers() {
     return [
       { source: '/:path*', headers: [

@@ -11,5 +11,5 @@ export function Consentimento({ ids }: { ids: Ids }) {
   useEffect(() => { if (!tem) return; let v: string | null = null; try { v = localStorage.getItem('canario.medicao'); } catch {} if (v === 'sim') ligar(); else if (!v) setPerg(true); }, []); // eslint-disable-line
   const resp = (s: 'sim' | 'nao') => { try { localStorage.setItem('canario.medicao', s); } catch {} setPerg(false); if (s === 'sim') ligar(); };
   if (!perg) return null;
-  return <div className="ckb" role="dialog" aria-label="Cookies de medição"><p>Podemos usar cookies para medir as visitas e melhorar o site? Os detalhes estão na <a href="/privacidade">política de privacidade</a>.</p><div className="bts"><button className="bt p" onClick={() => resp('sim')}>Aceitar</button><button className="bt v" onClick={() => resp('nao')}>Recusar</button></div></div>;
+  return <div className="ckb" role="dialog" aria-label="Cookies de medição"><p>Podemos usar cookies para medir as visitas e melhorar o site? Os detalhes estão na <a href="/privacidade">política de privacidade</a>.</p><div className="bts"><button className="bt" onClick={() => resp('sim')}>Aceitar</button><button className="bt v" onClick={() => resp('nao')}>Recusar</button></div></div>;
 }

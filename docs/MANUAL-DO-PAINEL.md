@@ -1,23 +1,42 @@
 # Manual do painel
 
-Entre em `/admin` com seu e-mail e senha. Toda alteração salva aparece no site na hora.
+Endereço: `/admin`. O primeiro acesso é por um link de convite, em que cada pessoa cria a própria senha.
 
-**Cadastrar um carro.** Veículos > Cadastrar veículo. Preencha marca, modelo, ano e preço, salve e envie as fotos. Mude a situação para "No site" quando estiver pronto. "Pré-visualizar" mostra a ficha antes de publicar.
+## Perfis
 
-**Colocar o carro no pátio 3D.** Marque “Mostrar no passeio 3D da página inicial” e salve. Entram os 9 primeiros marcados (7 no celular). O pátio usa a foto principal inteira, sem recorte. Para ficar bonito: celular em pé e reto, na altura do farol, a uns 4 metros, carro inteiro no quadro e sem outros carros na frente.
+- **Administrador:** faz tudo, inclusive equipe, contatos e exclusão de dados.
+- **Gestor:** estoque, aluguel, atendimento, relatórios e textos.
+- **Vendedor:** atende os próprios pedidos e os que estão sem responsável, e muda a situação dos carros.
+- **Editor:** cuida de anúncios e textos, sem ver dados de clientes.
 
-**Vendeu?** Toque em Vendido. O carro sai do estoque e o endereço dele continua funcionando, marcado como vendido.
+## Veículos
 
-**Mudar a ordem.** Use as setas. A lista do painel é a ordem do site.
+1. **Cadastrar veículo** e salvar. Ele nasce como rascunho e não aparece no site.
+2. Enviar as fotos. A primeira é a capa. Mínimo de uma para publicar; o ideal são de 8 a 12.
+3. **Pré-visualizar** e mudar a situação para **Disponível**.
 
-**Promoção.** Preencha o preço promocional. O preço normal aparece riscado.
+**Reservado** sai da lista principal e não recebe proposta. **Vendido** sai do estoque. **Arquivado** some do site e fica guardado.
 
-**Pedidos.** Propostas, aluguéis, vendas e mensagens chegam em Pedidos, com botão para responder no WhatsApp. Marque Em contato e Concluir para organizar.
+**O que não souber, deixe vazio.** O site mostra “A confirmar” e oferece a pergunta pelo WhatsApp. O resumo do painel lista os anúncios incompletos.
 
-**Aluguel.** Cada linha da tabela é caução = semana. Exemplo: `1000 = 700`.
+**Promissória e financiamento.** Marque se o carro aceita, informe a entrada e diga o que ela significa: mínimo, sugestão, valor fixo ou a confirmar. O site e o servidor seguem essa regra.
 
-**Aviso no topo.** Textos e contatos > Página inicial. Deixe vazio para esconder.
+**Giro 360°.** Ande em volta do carro tirando de 12 a 48 fotos, sempre na mesma altura e distância. Envie todas de uma vez com o tipo “Giro 360°”. Elas entram pela ordem do nome do arquivo.
 
-**Depoimentos.** Cadastre só depoimentos reais e autorizados. A seção aparece no site quando houver pelo menos um ativo.
+## Atendimento
 
-**Equipe.** O administrador faz tudo. O editor cuida de estoque, pedidos, aluguel, perguntas e depoimentos, sem mexer em contatos, SEO e acessos.
+Todo pedido do site chega em **Atendimento** com protocolo, preço do momento e autorização de contato. Quem chegou pelo WhatsApp ou na loja pode ser cadastrado em **Novo atendimento**.
+
+Em cada pedido: mude a etapa, escolha o responsável, anote a conversa e marque o próximo passo. Para encerrar sem venda, conte o motivo; ele aparece nos relatórios.
+
+## Aluguel
+
+A tabela tem uma linha por caução: `1.000 = 700`. Só carro **Disponível** pode ser pedido.
+
+## Textos do site
+
+Cada bloco salva sozinho e muda na hora. Em **Versões anteriores** dá para voltar um texto. Cadastre os feriados em Contatos e horário: `2026-12-25 Natal`.
+
+## Exclusão de dados
+
+Quando um cliente pedir, o administrador abre o pedido e usa **Excluir este pedido**. Apaga o pedido, as anotações e as fotos.

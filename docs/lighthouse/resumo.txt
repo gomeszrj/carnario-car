@@ -1,6 +1,8 @@
-inicio-celular     desempenho 94 acessibilidade 100 boas práticas 100 SEO 100 | LCP 2.4 s CLS 0 TBT 220 ms peso 554KB
-estoque-celular    desempenho 95 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.6 s CLS 0 TBT 260 ms peso 465KB
-veiculo-celular    desempenho 90 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.7 s CLS 0 TBT 410 ms peso 466KB
-aluguel-celular    desempenho 93 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.9 s CLS 0 TBT 330 ms peso 252KB
-inicio-desktop     desempenho 100 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.5 s CLS 0 TBT 50 ms peso 584KB
-estoque-desktop    desempenho 100 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.3 s CLS 0 TBT 10 ms peso 868KB
+Lighthouse 13, 21/12/2026, produção local, sem placa de vídeo. Celular: aparelho e rede lentos simulados.
+inicio-celular     desempenho 94 acessibilidade 100 boas práticas 100 SEO 100 | LCP 1.7 s CLS 0 TBT 270 ms
+estoque-celular    desempenho 92 acessibilidade 100 boas práticas 100 SEO 100 | LCP 2.4 s CLS 0 TBT 270 ms
+veiculo-celular    desempenho 94 acessibilidade 100 boas práticas 100 SEO 100 | LCP 2.3 s CLS 0 TBT 220 ms
+aluguel-celular    desempenho 95 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.8 s CLS 0 TBT 250 ms
+inicio-desktop     desempenho 100 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.6 s CLS 0 TBT 10 ms
+estoque-desktop    desempenho 100 acessibilidade 100 boas práticas 100 SEO 100 | LCP 0.4 s CLS 0 TBT 10 ms
+Resposta ao toque (processador 4x mais lento): início 160 ms, estoque 152 ms, anúncio 112 ms, aluguel 80 ms. É medida de laboratório; o INP oficial vem de visitas reais.

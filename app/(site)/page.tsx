@@ -1,37 +1,28 @@
 import type { Metadata } from 'next';
-import { CenaPatio } from '@/components/CenaPatio';
+import Form from 'next/form';
+import Link from 'next/link';
+import { Destaques } from '@/components/Destaques';
+import { Icone } from '@/components/icones';
 import { Loja } from '@/components/Loja';
-import { BotaoZap, Linhas, quebra } from '@/components/ui';
+import { BotaoZap, Card } from '@/components/ui';
 import { getRentals, getSettings, getTestimonials, getVehicles } from '@/lib/data';
-import { asset, brl, CATEGORIES, facts, foco, go, model, price, shot, wa } from '@/lib/format';
+import { brl, CATEGORIES, foco, price, promissoria, shot } from '@/lib/format';
+import { ordena } from '@/lib/filtro';
 import { JsonLd, loja } from '@/lib/jsonld';
 export const revalidate = 300;
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 export default async function Inicio() {
-  const [todos, s, rentals, deps] = await Promise.all([getVehicles(), getSettings(), getRentals(), getTestimonials()]), carros = todos.filter(v => v.status === 'ativo'), w = s.contact.whatsapp;
-  const rec = [...carros.filter(v => shot(v))].sort((a, b) => +b.featured - +a.featured || a.position - b.position), capa = rec[0], fila = rec.slice(0, 9);
-  const menor = rentals.length ? Math.min(...rentals.flatMap(r => r.tiers.map(t => t.week))) : 0;
-  const cats = CATEGORIES.map(([k, n]) => ({ k, n, q: carros.filter(v => v.category === k) })).filter(c => c.q.length);
-  return <><JsonLd d={loja(s)} />
-    <section className="palco" data-ato="abertura" aria-label="Pátio da Canário Car"><div className="tela">
-      <div className="cartaz">{capa && <img src={asset(shot(capa)!.url)} alt="" width={shot(capa)!.width} height={shot(capa)!.height} fetchPriority="high" />}</div>
-      <CenaPatio total={carros.length} carros={rec.map(v => { const c = shot(v)!; return { slug: v.slug, url: asset(c.url), small: asset(c.small), width: c.width, height: c.height }; })} />
-      <div className="abre"><Linhas as="h1" linhas={quebra(s.home.title, 12)} /><p>{s.home.subtitle}</p><div className="bts"><a className="bt" data-ima href={go('/estoque')}>Ver o estoque</a><BotaoZap n={w} texto="Olá, quero mais informações!" className="v" evento="whatsapp_capa">Falar agora</BotaoZap></div></div>
-      <p className="role" aria-hidden="true"><i />Role para andar pelo pátio</p>
-      <div className="fim"><Linhas linhas={[`${carros.length} veículos`, 'no pátio agora']} /><a className="bt p" data-ima href={go('/estoque')}>Ver todos com preço</a></div>
-      <div className="barra" aria-hidden="true"><i /></div>
-    </div>
-      <ol className="fila">{fila.map(v => <li key={v.id}><a href={go('/veiculo/' + v.slug)}><img src={asset(shot(v)!.small)} alt="" width={shot(v)!.width} height={shot(v)!.height} style={foco(shot(v)!)} loading="lazy" /><span className="mk">{v.year}</span><b>{v.name}</b><strong>{brl(price(v))}</strong><small>{facts(v) || model(v)}</small><em>Ver este carro</em></a></li>)}</ol>
-    </section>
-    <section className="faixa gar" aria-label="Por que comprar aqui"><div className="c"><ul className="rev">
-      <li><h2>Garantia de motor e caixa</h2><p>Está nos anúncios da loja. As condições de cada carro são confirmadas no atendimento.</p></li>
-      <li><h2>Na promissória</h2><p>{carros.filter(v => v.entry).length} carros do estoque têm entrada definida para fechar direto com a loja.</p></li>
-      <li><h2>Seu usado na troca</h2><p>Diga marca, modelo, ano e quilometragem e receba uma avaliação.</p></li>
-      <li><h2>Simulação gratuita</h2><p>Escolha o carro, ajuste a entrada e mande a proposta pronta.</p></li></ul></div></section>
-    <section className="faixa cats"><div className="c"><Linhas linhas={['O que você', 'procura?']} /><ul className="rev">{cats.map(({ k, n, q }) => { const f = q.map(shot).find(Boolean); return <li key={k}><a href={go('/categoria/' + k)}><b>{n}</b>{f && <img src={asset(f.small)} alt="" width={f.width} height={f.height} style={foco(f)} loading="lazy" />}<span aria-label={q.length === 1 ? '1 veículo' : `${q.length} veículos`}>{q.length}</span></a></li>; })}</ul></div></section>
-    {menor > 0 && <section className="faixa graf"><div className="c dois"><div><Linhas linhas={['Alugue', 'por semana']} /><p className="tx">Hatch e sedan completos, com opções de GNV. Quanto maior a caução, menor o valor da semana.</p><a className="bt" data-ima href={go('/aluguel')}>Escolher carro e caução</a></div><div className="rev"><p className="sem"><small>R$</small>{menor}</p><p className="por">por semana, no menor valor da tabela</p></div></div></section>}
-    <section className="faixa verm"><div className="c dois"><Linhas linhas={['Quer vender', 'o seu carro?']} /><div className="rev"><p className="tx" style={{ marginTop: 6 }}>Conte o que você tem. A avaliação começa pelo WhatsApp e o pagamento é 100% seguro.</p><a className="bt p" data-ima href={go('/vender-meu-carro')}>Avaliar meu carro</a></div></div></section>
-    {deps.length > 0 && <section className="faixa dep"><div className="c"><Linhas linhas={['Quem já comprou']} /><div className="rev">{deps.map(d => <blockquote key={d.id}>{d.text}<cite>{d.author}{d.source && `, ${d.source}`}</cite></blockquote>)}</div></div></section>}
-    <section className="faixa amar loja"><div className="c dois"><div><Linhas linhas={quebra(s.about.title, 13)} /><p className="tx">{s.about.text.split('\n\n')[0]}</p><a className="bt p" data-ima href={go('/sobre')}>Conhecer a loja</a></div><img src={asset('/mascote.webp')} alt="Mascote da Canário Car, de boné e camiseta da loja, ao lado de um carro e de uma moto" width={546} height={703} loading="lazy" /></div></section>
-    <section className="faixa"><div className="c"><Linhas linhas={['Vem ver', 'de perto']} /><Loja c={s.contact} /></div></section></>;
+  const [todos, s, alu, deps] = await Promise.all([getVehicles(), getSettings(), getRentals(), getTestimonials()]), v = ordena(todos.filter(x => x.status === 'disponivel'), 'relevancia'), w = s.contact.whatsapp, comFoto = v.filter(shot), vit = comFoto.slice(0, 5), lista = v.filter(x => x !== vit[0]).slice(0, 8);
+  const cats = CATEGORIES.map(([k, n]) => ({ k, n, q: v.filter(x => x.category === k) })).filter(c => c.q.length), teto = Math.max(0, ...v.map(price)) / 100, faixas = [15000, 20000, 25000, 30000, 40000, 50000, 75000, 100000, 150000].filter((f, i, a) => f < teto || a[i - 1] < teto), livres = alu.filter(r => r.status === 'disponivel'), semana = livres.length ? Math.min(...livres.flatMap(r => r.tiers.map(t => t.week))) : 0, prom = v.filter(promissoria).length;
+  const S: Record<string, React.ReactNode> = {
+    destaques: lista.length > 0 && <section className="sec" key="d"><div className="c"><div className="tit"><h2>Veículos em destaque</h2><Link className="lk" href="/estoque">Ver todos os {v.length} veículos</Link></div><ul className="grade">{lista.map((x, i) => <Card key={x.id} v={x} eager={i < 2} />)}</ul><p className="mais"><Link className="bt esc" href="/estoque">Ver estoque completo</Link></p></div></section>,
+    categorias: <section className="sec br" key="c"><div className="c"><div className="tit"><h2>Escolha pelo tipo</h2></div><ul className="tipos">{cats.map(({ k, n, q }) => { const f = q.map(shot).find(Boolean); return <li key={k}><Link href={'/categoria/' + k}>{f && <img src={f.small} alt="" width={f.width} height={f.height} style={foco(f)} loading="lazy" />}<span><b>{n}</b><small>{q.length === 1 ? '1 veículo' : `${q.length} veículos`}</small></span></Link></li>; })}</ul></div></section>,
+    condicoes: <section className="sec" key="o"><div className="c"><div className="tit"><h2>Como a loja negocia</h2></div><ul className="neg"><li><Icone n="escudo" t={30} /><h3>Garantia</h3><p>{s.sales.warranty}</p></li>{prom > 0 && <li><Icone n="papel" t={30} /><h3>Promissória</h3><p>{prom} {prom === 1 ? 'carro tem' : 'carros têm'} entrada anunciada para fechar direto com a loja.</p><Link className="lk" href="/estoque?condicao=promissoria">Ver esses carros</Link></li>}<li><Icone n="troca" t={30} /><h3>Seu usado na troca</h3><p>Conte sobre o seu carro e a loja avalia para entrar na negociação.</p><Link className="lk" href="/vender-meu-carro">Pedir avaliação</Link></li><li><Icone n="data" t={30} /><h3>Visita marcada</h3><p>Escolha o carro, peça um dia e a loja confirma com você.</p><Link className="lk" href="/estoque">Escolher um carro</Link></li></ul></div></section>,
+    aluguel: semana > 0 && <section className="sec am" key="a"><div className="c duo"><div><h2>Aluguel por semana</h2><p>{livres.length} {livres.length === 1 ? 'carro disponível' : 'carros disponíveis'} para rodar. Você escolhe a caução e vê o valor na hora.</p><Link className="bt esc" href="/aluguel">Ver carros e valores</Link></div><p className="gde"><small>a partir de</small>{brl(semana)}<small>por semana, na maior caução da tabela</small></p></div></section>,
+    vender: <section className="sec gr" key="v"><div className="c duo"><div><h2>Quer vender o seu carro?</h2><p>Mande os dados e as fotos. A loja avalia e responde pelo telefone que você informar.</p></div><div className="bts"><Link className="bt" href="/vender-meu-carro">Pedir avaliação</Link><BotaoZap className="v" n={w} texto="Olá! Quero vender meu carro.">Falar no WhatsApp</BotaoZap></div></div></section>,
+    depoimentos: deps.length > 0 && <section className="sec br" key="p"><div className="c"><div className="tit"><h2>Quem já comprou</h2></div><ul className="deps">{deps.map(d => <li key={d.id}><blockquote>{d.text}</blockquote><p>{d.author}{d.source && `, ${d.source}`}</p></li>)}</ul></div></section>,
+    loja: <section className="sec br" key="l"><div className="c"><div className="hist"><div><h2>{s.about.title}</h2><p>{s.about.text.split('\n\n')[0]}</p><Link className="lk" href="/sobre">Conhecer a loja</Link></div><img src="/mascote.webp" alt="Mascote da Canário Car, de boné e camiseta da loja" width={546} height={703} loading="lazy" /></div><Loja c={s.contact} /></div></section> };
+  const ordem = [...s.sections.order.filter(k => k in S), ...Object.keys(S).filter(k => !s.sections.order.includes(k))];
+  return <><JsonLd d={loja(s)} /><section className="hero"><div className="c"><div className="h-txt"><h1>{s.home.title}</h1><p>{s.home.subtitle}</p><div className="bts"><Link className="bt" href="/estoque">Ver estoque</Link><Link className="bt v" href="/vender-meu-carro">Vender meu carro</Link></div></div><Destaques l={vit} /></div></section>
+    <div className="c"><Form className="rapida" action="/estoque" aria-label="Busca rápida"><label className="g"><span>Marca ou modelo</span><input className="cp" type="search" name="q" placeholder="Ex.: HB20, Fiat, 2015" maxLength={60} /></label><label><span>Tipo</span><select className="cp" name="categoria"><option value="">Todos</option>{cats.map(c => <option key={c.k} value={c.k}>{c.n}</option>)}</select></label><label><span>Preço até</span><select className="cp" name="preco_max"><option value="">Qualquer</option>{faixas.map(f => <option key={f} value={f}>{brl(f * 100)}</option>)}</select></label><button className="bt"><Icone n="busca" />Buscar</button></Form></div>{ordem.map(k => S[k])}</>;
 }

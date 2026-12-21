@@ -1,0 +1,1 @@
+export default function L() { return <div className="c pag" aria-busy="true"><p className="sr" role="status">Carregando o estoque</p><div className="osso" style={{ width: 320, height: 44, margin: '40px 0 28px' }} /><ul className="grade tres">{Array.from({ length: 6 }, (_, i) => <li key={i} className="osso" style={{ aspectRatio: '3 / 4' }} />)}</ul></div>; }

@@ -7,16 +7,13 @@
    "version": "1.0 16v",
    "year": 2015,
    "model_year": "2014/2015",
-   "price": 24900,
-   "promo_price": null,
    "fuel": "Flex",
    "gear": "Manual",
    "km": 174000,
    "options": null,
    "note": null,
-   "entry": 12500,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": true,
    "position": 0,
    "photos": [
@@ -28,6 +25,15 @@
      "height": 939,
      "focus": 0.565
     }
+   ],
+   "price_cents": 2490000,
+   "promo_cents": null,
+   "payments": [
+    {
+     "kind": "promissoria",
+     "entry_cents": 1250000,
+     "entry_rule": "a_confirmar"
+    }
    ]
   },
   {
@@ -37,17 +43,14 @@
    "version": "1.0",
    "year": 2023,
    "model_year": "2022/2023",
-   "price": 59900,
-   "promo_price": null,
    "fuel": "Flex",
    "gear": "Manual",
    "km": null,
    "options": "Completo",
    "note": null,
-   "entry": null,
    "category": "hatch",
-   "status": "ativo",
-   "featured": false,
+   "status": "disponivel",
+   "featured": true,
    "position": 1,
    "photos": [
     {
@@ -58,7 +61,10 @@
      "height": 939,
      "focus": 0.6
     }
-   ]
+   ],
+   "price_cents": 5990000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "fusca-1977",
@@ -67,17 +73,14 @@
    "version": "1300 L",
    "year": 1977,
    "model_year": null,
-   "price": 22900,
-   "promo_price": null,
    "fuel": null,
    "gear": null,
    "km": null,
    "options": null,
    "note": null,
-   "entry": null,
    "category": "classico",
-   "status": "ativo",
-   "featured": true,
+   "status": "disponivel",
+   "featured": false,
    "position": 2,
    "photos": [
     {
@@ -88,7 +91,10 @@
      "height": 522,
      "focus": 0.5
     }
-   ]
+   ],
+   "price_cents": 2290000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "lancer-2017",
@@ -97,16 +103,13 @@
    "version": "2.0 CVT",
    "year": 2017,
    "model_year": null,
-   "price": 45900,
-   "promo_price": null,
    "fuel": null,
    "gear": "Automático (CVT)",
    "km": null,
    "options": null,
    "note": null,
-   "entry": null,
    "category": "sedan",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 3,
    "photos": [
@@ -118,7 +121,10 @@
      "height": 528,
      "focus": 0.5
     }
-   ]
+   ],
+   "price_cents": 4590000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "pajero-2006",
@@ -127,16 +133,13 @@
    "version": "2.0 16v",
    "year": 2006,
    "model_year": "2005/2006",
-   "price": 31900,
-   "promo_price": null,
    "fuel": "Gasolina",
    "gear": "Manual",
    "km": null,
    "options": "Completa",
    "note": null,
-   "entry": 16000,
    "category": "4x4",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 4,
    "photos": [
@@ -148,6 +151,15 @@
      "height": 939,
      "focus": 0.55
     }
+   ],
+   "price_cents": 3190000,
+   "promo_cents": null,
+   "payments": [
+    {
+     "kind": "promissoria",
+     "entry_cents": 1600000,
+     "entry_rule": "a_confirmar"
+    }
    ]
   },
   {
@@ -157,16 +169,13 @@
    "version": "1.5",
    "year": 2019,
    "model_year": "2019/2019",
-   "price": 49900,
-   "promo_price": null,
    "fuel": "Flex",
    "gear": "Manual",
    "km": 117346,
    "options": "Completo",
    "note": null,
-   "entry": null,
    "category": "sedan",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": true,
    "position": 5,
    "photos": [
@@ -178,7 +187,10 @@
      "height": 939,
      "focus": 0.525
     }
-   ]
+   ],
+   "price_cents": 4990000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "saveiro-1999",
@@ -187,16 +199,13 @@
    "version": "1.6",
    "year": 1999,
    "model_year": "1998/1999",
-   "price": 25000,
-   "promo_price": null,
    "fuel": "Gasolina + GNV",
    "gear": "Manual",
    "km": 202174,
    "options": null,
    "note": null,
-   "entry": 12500,
    "category": "picape-e-carga",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 6,
    "photos": [
@@ -208,6 +217,15 @@
      "height": 960,
      "focus": 0.52
     }
+   ],
+   "price_cents": 2500000,
+   "promo_cents": null,
+   "payments": [
+    {
+     "kind": "promissoria",
+     "entry_cents": 1250000,
+     "entry_rule": "a_confirmar"
+    }
    ]
   },
   {
@@ -217,16 +235,13 @@
    "version": "1.8 16v",
    "year": 2013,
    "model_year": "2013/2013",
-   "price": 48900,
-   "promo_price": null,
    "fuel": "Flex",
    "gear": "Manual",
    "km": null,
    "options": "Completo",
    "note": null,
-   "entry": null,
    "category": "sedan",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 7,
    "photos": [
@@ -238,7 +253,10 @@
      "height": 939,
      "focus": 0.475
     }
-   ]
+   ],
+   "price_cents": 4890000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "fazer-2006",
@@ -247,16 +265,13 @@
    "version": "250",
    "year": 2006,
    "model_year": "2005/2006",
-   "price": 10900,
-   "promo_price": null,
    "fuel": "Gasolina",
    "gear": null,
    "km": 206000,
    "options": null,
    "note": "Documento em dia, 2026 pago",
-   "entry": null,
    "category": "moto",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 8,
    "photos": [
@@ -268,7 +283,10 @@
      "height": 939,
      "focus": 0.48
     }
-   ]
+   ],
+   "price_cents": 1090000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "i30-2010",
@@ -277,16 +295,13 @@
    "version": "2.0",
    "year": 2010,
    "model_year": "2009/2010",
-   "price": 39900,
-   "promo_price": null,
    "fuel": "Gasolina",
    "gear": "Automático",
    "km": null,
    "options": "Completo",
    "note": null,
-   "entry": null,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": true,
    "position": 9,
    "photos": [
@@ -298,7 +313,10 @@
      "height": 941,
      "focus": 0.55
     }
-   ]
+   ],
+   "price_cents": 3990000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "f4000-1976",
@@ -307,16 +325,13 @@
    "version": "baú",
    "year": 1976,
    "model_year": null,
-   "price": 35000,
-   "promo_price": null,
    "fuel": "Diesel",
    "gear": null,
    "km": null,
    "options": null,
    "note": null,
-   "entry": null,
    "category": "picape-e-carga",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 10,
    "photos": [
@@ -328,7 +343,10 @@
      "height": 527,
      "focus": 0.5
     }
-   ]
+   ],
+   "price_cents": 3500000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "hb20-2014",
@@ -337,16 +355,13 @@
    "version": "1.0 Comfort",
    "year": 2014,
    "model_year": "2013/2014",
-   "price": 35000,
-   "promo_price": null,
    "fuel": "Flex + GNV",
    "gear": "Manual",
    "km": null,
    "options": "Completo",
    "note": null,
-   "entry": null,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": true,
    "position": 11,
    "photos": [
@@ -358,7 +373,10 @@
      "height": 939,
      "focus": 0.52
     }
-   ]
+   ],
+   "price_cents": 3500000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "pajero-2004",
@@ -367,16 +385,13 @@
    "version": "4x4",
    "year": 2004,
    "model_year": "2004/2004",
-   "price": 30000,
-   "promo_price": null,
    "fuel": "Gasolina + GNV",
    "gear": "Automático",
    "km": null,
    "options": "Completa",
    "note": null,
-   "entry": null,
    "category": "4x4",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 12,
    "photos": [
@@ -388,7 +403,10 @@
      "height": 939,
      "focus": 0.64
     }
-   ]
+   ],
+   "price_cents": 3000000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "corolla-2005",
@@ -397,16 +415,13 @@
    "version": "XEi 1.8 VVT",
    "year": 2005,
    "model_year": null,
-   "price": 32900,
-   "promo_price": null,
    "fuel": "Com GNV",
    "gear": "Automático",
    "km": null,
    "options": null,
    "note": null,
-   "entry": null,
    "category": "sedan",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": true,
    "position": 13,
    "photos": [
@@ -418,7 +433,10 @@
      "height": 939,
      "focus": 0.52
     }
-   ]
+   ],
+   "price_cents": 3290000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "uno-2018",
@@ -427,16 +445,13 @@
    "version": "1.0",
    "year": 2018,
    "model_year": "2017/2018",
-   "price": 34900,
-   "promo_price": null,
    "fuel": "Flex",
    "gear": "Manual",
    "km": null,
    "options": "Completa",
    "note": null,
-   "entry": null,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": true,
    "position": 14,
    "photos": [
@@ -448,7 +463,10 @@
      "height": 939,
      "focus": 0.53
     }
-   ]
+   ],
+   "price_cents": 3490000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "logan-2019",
@@ -457,16 +475,13 @@
    "version": "1.0",
    "year": 2019,
    "model_year": "2018/2019",
-   "price": 35900,
-   "promo_price": null,
    "fuel": "Flex",
    "gear": "Manual",
    "km": null,
    "options": "Completo",
    "note": null,
-   "entry": null,
    "category": "sedan",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 15,
    "photos": [
@@ -478,7 +493,10 @@
      "height": 939,
      "focus": 0.575
     }
-   ]
+   ],
+   "price_cents": 3590000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "march-2012",
@@ -487,16 +505,13 @@
    "version": null,
    "year": 2012,
    "model_year": null,
-   "price": 36900,
-   "promo_price": null,
    "fuel": null,
    "gear": null,
    "km": null,
    "options": null,
    "note": null,
-   "entry": null,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 16,
    "photos": [
@@ -508,7 +523,10 @@
      "height": 939,
      "focus": 0.545
     }
-   ]
+   ],
+   "price_cents": 3690000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "sandero-2019",
@@ -517,16 +535,13 @@
    "version": null,
    "year": 2019,
    "model_year": "2018/2019",
-   "price": 34900,
-   "promo_price": null,
    "fuel": "Flex + GNV",
    "gear": "Manual",
    "km": 115275,
    "options": "Completo",
    "note": null,
-   "entry": null,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 17,
    "photos": [
@@ -538,7 +553,10 @@
      "height": 939,
      "focus": 0.53
     }
-   ]
+   ],
+   "price_cents": 3490000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "siena-2014",
@@ -547,16 +565,13 @@
    "version": "Fire 1.4 Flex",
    "year": 2014,
    "model_year": null,
-   "price": 32900,
-   "promo_price": null,
    "fuel": "Flex com GNV",
    "gear": null,
    "km": null,
    "options": "Completo",
    "note": null,
-   "entry": null,
    "category": "sedan",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 18,
    "photos": [
@@ -568,7 +583,10 @@
      "height": 939,
      "focus": 0.57
     }
-   ]
+   ],
+   "price_cents": 3290000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "celta-2015",
@@ -577,16 +595,13 @@
    "version": "1.0 8v",
    "year": 2015,
    "model_year": "2014/2015",
-   "price": 29900,
-   "promo_price": null,
    "fuel": "Flex + GNV",
    "gear": "Manual",
    "km": null,
    "options": "Completa",
    "note": "Ar-condicionado gelando",
-   "entry": null,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 19,
    "photos": [
@@ -598,7 +613,10 @@
      "height": 960,
      "focus": 0.58
     }
-   ]
+   ],
+   "price_cents": 2990000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "fiesta-2013",
@@ -607,16 +625,13 @@
    "version": "1.6",
    "year": 2013,
    "model_year": "2012/2013",
-   "price": 26900,
-   "promo_price": null,
    "fuel": "Flex + GNV",
    "gear": "Manual",
    "km": null,
    "options": "Completo",
    "note": null,
-   "entry": 10000,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 20,
    "photos": [
@@ -628,6 +643,15 @@
      "height": 960,
      "focus": 0.525
     }
+   ],
+   "price_cents": 2690000,
+   "promo_cents": null,
+   "payments": [
+    {
+     "kind": "promissoria",
+     "entry_cents": 1000000,
+     "entry_rule": "a_confirmar"
+    }
    ]
   },
   {
@@ -637,17 +661,14 @@
    "version": "1.6",
    "year": 2013,
    "model_year": "2013/2013",
-   "price": 25900,
-   "promo_price": null,
    "fuel": "Flex + GNV",
    "gear": "Manual",
    "km": null,
    "options": "Completo",
    "note": null,
-   "entry": null,
    "category": "sedan",
-   "status": "ativo",
-   "featured": true,
+   "status": "disponivel",
+   "featured": false,
    "position": 21,
    "photos": [
     {
@@ -658,7 +679,10 @@
      "height": 939,
      "focus": 0.55
     }
-   ]
+   ],
+   "price_cents": 2590000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "ptcruiser-2008",
@@ -667,16 +691,13 @@
    "version": "Classic",
    "year": 2008,
    "model_year": null,
-   "price": 25000,
-   "promo_price": null,
    "fuel": null,
    "gear": null,
    "km": null,
    "options": null,
    "note": null,
-   "entry": null,
    "category": "minivan",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 22,
    "photos": [
@@ -688,7 +709,10 @@
      "height": 939,
      "focus": 0.56
     }
-   ]
+   ],
+   "price_cents": 2500000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "celta-2013",
@@ -697,16 +721,13 @@
    "version": "1.0 LT",
    "year": 2013,
    "model_year": null,
-   "price": 24900,
-   "promo_price": null,
    "fuel": "Com GNV",
    "gear": null,
    "km": null,
    "options": null,
    "note": "Econômico, bom para o dia a dia ou trabalho",
-   "entry": null,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 23,
    "photos": [
@@ -718,7 +739,10 @@
      "height": 939,
      "focus": 0.6
     }
-   ]
+   ],
+   "price_cents": 2490000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "gol-2011",
@@ -727,16 +751,13 @@
    "version": "1.0",
    "year": 2011,
    "model_year": "2010/2011",
-   "price": 23900,
-   "promo_price": null,
    "fuel": "Flex + GNV",
    "gear": "Manual",
    "km": null,
    "options": "Vidro, trava e ar",
    "note": null,
-   "entry": null,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": true,
    "position": 24,
    "photos": [
@@ -748,7 +769,10 @@
      "height": 939,
      "focus": 0.515
     }
-   ]
+   ],
+   "price_cents": 2390000,
+   "promo_cents": null,
+   "payments": []
   },
   {
    "slug": "a3-2003",
@@ -757,16 +781,13 @@
    "version": "1.8",
    "year": 2003,
    "model_year": "2003/2003",
-   "price": 21900,
-   "promo_price": null,
    "fuel": "Gasolina + GNV",
    "gear": "Manual",
    "km": null,
    "options": "Completo",
    "note": null,
-   "entry": 10000,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 25,
    "photos": [
@@ -778,6 +799,15 @@
      "height": 939,
      "focus": 0.6
     }
+   ],
+   "price_cents": 2190000,
+   "promo_cents": null,
+   "payments": [
+    {
+     "kind": "promissoria",
+     "entry_cents": 1000000,
+     "entry_rule": "a_confirmar"
+    }
    ]
   },
   {
@@ -787,16 +817,13 @@
    "version": "Joy 1.8",
    "year": 2007,
    "model_year": "2007/2007",
-   "price": 19900,
-   "promo_price": null,
    "fuel": "Flex + GNV",
    "gear": "Manual",
    "km": 220131,
    "options": "Completo",
    "note": null,
-   "entry": 10000,
    "category": "minivan",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 26,
    "photos": [
@@ -808,6 +835,15 @@
      "height": 939,
      "focus": 0.575
     }
+   ],
+   "price_cents": 1990000,
+   "promo_cents": null,
+   "payments": [
+    {
+     "kind": "promissoria",
+     "entry_cents": 1000000,
+     "entry_rule": "a_confirmar"
+    }
    ]
   },
   {
@@ -817,16 +853,13 @@
    "version": "Fire 1.0 8v",
    "year": 2016,
    "model_year": "2016/2016",
-   "price": 18000,
-   "promo_price": null,
    "fuel": "Flex + GNV",
    "gear": "Manual",
    "km": null,
    "options": "Básica",
    "note": null,
-   "entry": 9000,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 27,
    "photos": [
@@ -838,6 +871,15 @@
      "height": 960,
      "focus": 0.5
     }
+   ],
+   "price_cents": 1800000,
+   "promo_cents": null,
+   "payments": [
+    {
+     "kind": "promissoria",
+     "entry_cents": 900000,
+     "entry_rule": "a_confirmar"
+    }
    ]
   },
   {
@@ -847,16 +889,13 @@
    "version": null,
    "year": 2000,
    "model_year": "2000/2000",
-   "price": 9900,
-   "promo_price": null,
    "fuel": "Gasolina + GNV",
    "gear": "Manual",
    "km": null,
    "options": "Básico",
    "note": null,
-   "entry": null,
    "category": "hatch",
-   "status": "ativo",
+   "status": "disponivel",
    "featured": false,
    "position": 28,
    "photos": [
@@ -868,7 +907,10 @@
      "height": 939,
      "focus": 0.58
     }
-   ]
+   ],
+   "price_cents": 990000,
+   "promo_cents": null,
+   "payments": []
   }
  ],
  "rentals": [
@@ -878,27 +920,28 @@
    "info": "Hatch, completo com GNV",
    "tiers": [
     {
-     "deposit": 1000,
-     "week": 700
+     "deposit": 100000,
+     "week": 70000
     },
     {
-     "deposit": 1500,
-     "week": 650
+     "deposit": 150000,
+     "week": 65000
     },
     {
-     "deposit": 2000,
-     "week": 600
+     "deposit": 200000,
+     "week": 60000
     },
     {
-     "deposit": 2500,
-     "week": 550
+     "deposit": 250000,
+     "week": 55000
     },
     {
-     "deposit": 3000,
-     "week": 500
+     "deposit": 300000,
+     "week": 50000
     }
    ],
-   "position": 0
+   "position": 0,
+   "status": "disponivel"
   },
   {
    "name": "Sandero 1.0",
@@ -906,27 +949,28 @@
    "info": "Hatch, completo, flex",
    "tiers": [
     {
-     "deposit": 1000,
-     "week": 700
+     "deposit": 100000,
+     "week": 70000
     },
     {
-     "deposit": 1500,
-     "week": 650
+     "deposit": 150000,
+     "week": 65000
     },
     {
-     "deposit": 2000,
-     "week": 600
+     "deposit": 200000,
+     "week": 60000
     },
     {
-     "deposit": 2500,
-     "week": 550
+     "deposit": 250000,
+     "week": 55000
     },
     {
-     "deposit": 3000,
-     "week": 500
+     "deposit": 300000,
+     "week": 50000
     }
    ],
-   "position": 1
+   "position": 1,
+   "status": "disponivel"
   },
   {
    "name": "Fiesta",
@@ -934,27 +978,28 @@
    "info": "Hatch, completo, flex",
    "tiers": [
     {
-     "deposit": 1000,
-     "week": 700
+     "deposit": 100000,
+     "week": 70000
     },
     {
-     "deposit": 1500,
-     "week": 650
+     "deposit": 150000,
+     "week": 65000
     },
     {
-     "deposit": 2000,
-     "week": 600
+     "deposit": 200000,
+     "week": 60000
     },
     {
-     "deposit": 2500,
-     "week": 550
+     "deposit": 250000,
+     "week": 55000
     },
     {
-     "deposit": 3000,
-     "week": 500
+     "deposit": 300000,
+     "week": 50000
     }
    ],
-   "position": 2
+   "position": 2,
+   "status": "disponivel"
   },
   {
    "name": "Logan 1.6",
@@ -962,27 +1007,28 @@
    "info": "Sedan, completo com GNV",
    "tiers": [
     {
-     "deposit": 1500,
-     "week": 750
+     "deposit": 150000,
+     "week": 75000
     },
     {
-     "deposit": 2000,
-     "week": 700
+     "deposit": 200000,
+     "week": 70000
     },
     {
-     "deposit": 2500,
-     "week": 650
+     "deposit": 250000,
+     "week": 65000
     },
     {
-     "deposit": 3000,
-     "week": 600
+     "deposit": 300000,
+     "week": 60000
     },
     {
-     "deposit": 3500,
-     "week": 550
+     "deposit": 350000,
+     "week": 55000
     }
    ],
-   "position": 3
+   "position": 3,
+   "status": "disponivel"
   },
   {
    "name": "HB20 1.0",
@@ -990,66 +1036,73 @@
    "info": "Hatch, completo com GNV",
    "tiers": [
     {
-     "deposit": 1000,
-     "week": 700
+     "deposit": 100000,
+     "week": 70000
     },
     {
-     "deposit": 1500,
-     "week": 650
+     "deposit": 150000,
+     "week": 65000
     },
     {
-     "deposit": 2000,
-     "week": 600
+     "deposit": 200000,
+     "week": 60000
     },
     {
-     "deposit": 2500,
-     "week": 550
+     "deposit": 250000,
+     "week": 55000
     },
     {
-     "deposit": 3000,
-     "week": 500
+     "deposit": 300000,
+     "week": 50000
     }
    ],
-   "position": 4
+   "position": 4,
+   "status": "disponivel"
   }
  ],
  "faqs": [
   {
    "question": "Os carros têm garantia?",
    "answer": "Sim. Os anúncios da loja incluem garantia de motor e caixa. As condições de cada veículo são confirmadas no atendimento.",
-   "position": 0
+   "position": 0,
+   "category": "compra"
   },
   {
    "question": "Vocês vendem na promissória?",
    "answer": "Sim, para os veículos que têm valor de entrada indicado no anúncio. O restante é combinado direto com a loja.",
-   "position": 1
+   "position": 1,
+   "category": "promissoria"
   },
   {
    "question": "Aceitam meu usado na troca?",
    "answer": "Sim. Envie marca, modelo, ano e quilometragem pelo WhatsApp ou pela página Vender meu carro para receber uma avaliação.",
-   "position": 2
+   "position": 2,
+   "category": "troca"
   },
   {
    "question": "A simulação é paga?",
    "answer": "Não. A simulação é gratuita.",
-   "position": 3
+   "position": 3,
+   "category": "compra"
   },
   {
    "question": "Como funciona o aluguel?",
    "answer": "O pagamento é semanal e depende da caução: quanto maior a caução, menor o valor da semana. Os carros e valores estão na página Aluguel.",
-   "position": 4
+   "position": 4,
+   "category": "aluguel"
   },
   {
    "question": "Onde fica a loja e qual o horário?",
    "answer": "Av. Domingos Damasceno Duarte, Qd. 31 Lt. 14, Trindade, São Gonçalo. Segunda a sexta, das 8h às 18h. Sábado, das 8h às 17h.",
-   "position": 5
+   "position": 5,
+   "category": "atendimento"
   }
  ],
  "testimonials": [],
  "settings": {
   "home": {
-   "title": "Realizando sonhos sobre 4 rodas",
-   "subtitle": "Seminovos com garantia de motor e caixa, na Trindade, em São Gonçalo.",
+   "title": "Seu próximo carro está na Trindade",
+   "subtitle": "Seminovos com foto real, preço na tela e atendimento direto com a loja, em São Gonçalo desde 2007.",
    "banner": "",
    "bannerLink": ""
   },
@@ -1068,7 +1121,8 @@
    "state": "RJ",
    "week": "08:00-18:00",
    "saturday": "08:00-17:00",
-   "sunday": ""
+   "sunday": "",
+   "holidays": ""
   },
   "seo": {
    "title": "Canário Car: seminovos em São Gonçalo, Trindade",
@@ -1078,6 +1132,30 @@
    "ga4": "",
    "gtm": "",
    "pixel": ""
+  },
+  "sales": {
+   "freeOffer": true,
+   "warranty": "Garantia de motor e caixa. As condições de cada veículo são confirmadas no atendimento."
+  },
+  "rental": {
+   "documentos": "",
+   "prazo": "",
+   "quilometragem": "",
+   "devolucao": "",
+   "cancelamento": "",
+   "manutencao": "",
+   "seguro": ""
+  },
+  "sections": {
+   "order": [
+    "destaques",
+    "categorias",
+    "condicoes",
+    "aluguel",
+    "vender",
+    "depoimentos",
+    "loja"
+   ]
   }
  }
 }

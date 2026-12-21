@@ -1,0 +1,26 @@
+import Link from 'next/link';
+import { notFound, redirect } from 'next/navigation';
+import { Apagar, Form, Muda } from '@/components/adm';
+import { C, S, T } from '@/components/adm-base';
+import { Zap } from '@/components/ui';
+import { anotar, atribuir, excluirPedido, marcarRetorno, mudarEtapa } from '@/lib/acoes';
+import { requireUser } from '@/lib/auth';
+import { db } from '@/lib/db';
+import { brl, quando, wa } from '@/lib/format';
+import { pode } from '@/lib/papeis';
+import { CANAL, etapa, ETAPAS, MODALIDADE, TIPO } from '@/lib/pedidos';
+const local = (d: Date | null) => d ? new Date(+new Date(d) - 3 * 36e5).toISOString().slice(0, 16) : '';
+export default async function P({ params }: { params: Promise<{ id: string }> }) {
+  const u = await requireUser('pedidos'), { id } = await params, sql = db(), todos = pode(u.role, 'pedidos_todos'); if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
+  const [p] = await sql`select l.*, v.slug, v.status as situacao, v.brand || ' ' || v.name || ' ' || v.year as carro, coalesce(v.promo_cents, v.price_cents) as preco_hoje from leads l left join vehicles v on v.id = l.vehicle_id where l.id = ${id}`; if (!p) notFound(); if (!todos && p.assignee && p.assignee !== u.id) redirect('/admin/atendimento?negado=1');
+  const [ev, fs, gente] = await Promise.all([sql`select e.*, u.name as quem from lead_events e left join users u on u.id = e.user_id where lead_id = ${id} order by e.id desc`, sql`select media_id from lead_files where lead_id = ${id}`, todos ? sql`select id, name from users where active and role in ('admin','gestor','vendedor') order by name` : Promise.resolve([{ id: u.id, name: u.name }])]);
+  const dados = [...Object.entries(p.details as Record<string, string>), ...(p.modality ? [['Pagamento', MODALIDADE[p.modality]]] : []), ...(p.kind === 'compra' && p.price_cents ? [['Preço quando pediu', brl(p.price_cents)]] : []), ...(p.entry_cents !== null ? [['Entrada', brl(p.entry_cents)]] : [])] as [string, string][];
+  return <><p><Link className="lk" href="/admin/atendimento">Voltar para a lista</Link></p><div className="topa"><div><h1>{p.name}</h1><p className="sub">{TIPO[p.kind]}, {CANAL[p.source].toLowerCase()}, {quando(p.created_at)}. Protocolo {p.protocol ?? 'antigo'}</p></div><div className="acs"><a className="bt" href={wa('55' + p.phone, `Olá, ${p.name.split(' ')[0]}! Aqui é da Canário Car.${p.carro ? ` Sobre o ${p.carro}:` : ''}`)} target="_blank" rel="noopener"><Zap />WhatsApp</a><a className="mi" href={'tel:+55' + p.phone}>Ligar</a></div></div>
+    <div className="det"><div><section className="bl"><h2>Pedido</h2><dl>{dados.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}<div><dt>Telefone</dt><dd>{p.phone.replace(/^(\d\d)(\d{4,5})(\d{4})$/, '($1) $2-$3')}</dd></div><div><dt>Autorização de contato</dt><dd>{p.consent_at ? `${quando(p.consent_at)}, aviso de ${p.privacy_version?.split('-').reverse().join('/') ?? 'versão anterior'}` : 'Cadastrado pela equipe'}</dd></div></dl>{p.carro && <p className="sub"><a href={'/veiculo/' + p.slug} target="_blank">Ver o anúncio</a>. Hoje: {p.situacao === 'disponivel' ? brl(p.preco_hoje) : p.situacao}{p.price_cents && p.preco_hoje !== p.price_cents && p.kind === 'compra' && ', o preço mudou desde o pedido'}</p>}
+      {fs.length > 0 && <><h3>Fotos do usado</h3><ul className="usa">{fs.map((f, i) => <li key={f.media_id}><a href={'/media/' + f.media_id} target="_blank"><img src={'/media/' + f.media_id} alt={`Foto ${i + 1} do usado`} loading="lazy" /></a></li>)}</ul></>}</section>
+      <section className="bl"><h2>Histórico</h2><Form acao={anotar} botao="Anotar" className="fm1"><input type="hidden" name="id" value={id} /><T n="texto" r="Nova anotação" rows={2} /></Form><ol className="hst">{ev.map(e => <li key={e.id} className={e.kind}><p>{e.text}</p><small>{e.quem ? e.quem + ', ' : ''}{quando(e.at)}</small></li>)}</ol></section></div>
+    <div><section className="bl"><h2>Andamento</h2><p>Etapa atual: <b>{etapa(p.status)}</b>{p.closed_reason && `. ${p.closed_reason}`}</p><Form key={p.status} acao={mudarEtapa} botao="Mudar etapa" className="fm1"><input type="hidden" name="id" value={id} /><S n="status" r="Nova etapa" v={p.status} itens={ETAPAS} /><C n="motivo" r="Motivo ou comentário" dica="Obrigatório quando não converte." maxLength={300} /></Form></section>
+      <section className="bl"><h2>Responsável</h2><Muda acao={atribuir} campos={{ id }} nome="assignee" valor={p.assignee ?? ''} itens={[...(todos || !p.assignee ? [['', 'Sem responsável'] as [string, string]] : []), ...gente.map(g => [g.id, g.id === u.id ? `${g.name} (eu)` : g.name] as [string, string])]} rotulo="Responsável" /></section>
+      <section className="bl"><h2>Próximo passo</h2><Form acao={marcarRetorno} botao="Salvar" className="fm1"><input type="hidden" name="id" value={id} /><C n="acao" r="O que fazer" v={p.next_action} placeholder="Ligar para combinar a visita" /><C n="quando" r="Quando" type="datetime-local" v={local(p.next_action_at)} /></Form></section>
+      {pode(u.role, 'apagar') && <section className="bl"><h2>Excluir dados</h2><p className="sub" style={{ marginBottom: 10 }}>Use quando a pessoa pedir a exclusão. Apaga o pedido, as anotações e as fotos.</p><Apagar acao={excluirPedido} campos={{ id }} rotulo="Excluir este pedido" /></section>}</div></div></>;
+}

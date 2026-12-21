@@ -19,5 +19,10 @@ Você precisa de três contas: GitHub, Supabase (banco) e Vercel (hospedagem).
 ## Voltar atrás
 
 - **Site:** na Vercel, Deployments > versão anterior > Instant Rollback.
-- **Conteúdo:** rode `npm run backup` toda semana e antes de mudanças grandes.
+- **Conteúdo:** rode `npm run backup` toda semana e antes de mudanças grandes. Para devolver: `npm run restore -- backups/ARQUIVO.json --substituir`. O arquivo tem dados de clientes: guarde em lugar seguro.
+- **Banco:** `npm run db:migrate -- --voltar` desfaz a última migração.
 - **Domínio:** guarde os registros antigos antes de trocar. Voltar é só recolocá-los.
+
+## Homologação
+
+Cada branch enviada ao GitHub ganha um link próprio na Vercel, sem tocar no site no ar. Sem banco ligado ao ambiente de Preview, o link mostra o conteúdo inicial e os formulários oferecem o WhatsApp. Não use o banco de produção no Preview.
