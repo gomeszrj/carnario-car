@@ -1,7 +1,7 @@
 // Gera em homolog/ uma prévia estática do site público, que abre em qualquer hospedagem de arquivos.
 // Os formulários vão direto para o WhatsApp e o painel não entra na prévia.
 import { spawn, execSync } from 'node:child_process';
-import { cp, mkdir, rm, writeFile, readFile, readdir } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile, readFile, readdir, rename } from 'node:fs/promises';
 const env = { ...process.env, HOMOLOG: '1', DATABASE_URL: '', NEXT_PUBLIC_HOMOLOG: '1', PORT: '3055' }, U = 'http://localhost:3055', out = 'homolog';
 execSync('npx next build', { env, stdio: 'inherit' }); const srv = spawn('npx', ['next', 'start', '-p', '3055'], { env, stdio: 'ignore', detached: true });
 for (let i = 0; i < 40; i++) { try { if ((await fetch(U)).ok) break; } catch { await new Promise(r => setTimeout(r, 500)); } }
@@ -12,6 +12,9 @@ try {
   for (const p of paths) await writeFile(`${out}/${nome(p)}.txt`, await (await fetch(U + p)).text());
   await cp('public', out, { recursive: true }); await cp('.next-homolog/static', `${out}/_next/static`, { recursive: true });
   for (const c of (await readdir(out + '/_next/static', { recursive: true })).filter(c => c.endsWith('.css'))) { const a = `${out}/_next/static/${c}`; await writeFile(a, caminhos(await readFile(a, 'utf8'))); }
+  // algumas hospedagens reservam nomes que começam com "_"; o nome novo tem o mesmo tamanho para não alterar os dados embutidos
+  await rename(`${out}/_next`, `${out}/xnext`);
+  for (const a of (await readdir(out, { recursive: true })).filter(a => /\.(txt|js|css)$/.test(a))) { const t = await readFile(`${out}/${a}`, 'utf8'); if (t.includes('_next/')) await writeFile(`${out}/${a}`, t.replaceAll('_next/', 'xnext/')); }
   await writeFile(`${out}/index.html`, `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Canário Car</title>
 <meta name="claude:search" content="Prévia do site de uma loja de seminovos em São Gonçalo. O visitante percorre o pátio em 3D com as fotos reais dos carros, filtra o estoque, abre a ficha de cada veículo, monta uma proposta, calcula aluguel por semana e fala no WhatsApp. Visual preto e amarelo. Car dealership website.">
