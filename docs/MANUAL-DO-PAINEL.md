@@ -37,6 +37,8 @@ A tabela tem uma linha por caução: `1.000 = 700`. Só carro **Disponível** po
 
 Cada bloco salva sozinho e muda na hora. Em **Versões anteriores** dá para voltar um texto. Cadastre os feriados em Contatos e horário: `2026-12-25 Natal`.
 
+**Tela de abertura.** A frase fica em Página inicial, no campo “Frase da tela de abertura”. Deixe vazio para desligar a tela.
+
 ## Exclusão de dados
 
 Quando um cliente pedir, o administrador abre o pedido e usa **Excluir este pedido**. Apaga o pedido, as anotações e as fotos.

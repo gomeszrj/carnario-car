@@ -10,5 +10,5 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: { icon: [{ url: '/icone.svg', type: 'image/svg+xml' }], apple: '/icone-180.png' } };
 }
 export default function Raiz({ children }: { children: React.ReactNode }) {
-  return <html lang="pt-BR"><head><link rel="preload" href={'/fonts/archivo.woff2'} as="font" type="font/woff2" crossOrigin="anonymous" /></head><body>{children}</body></html>;
+  return <html lang="pt-BR" suppressHydrationWarning><head><link rel="preload" href={'/fonts/archivo.woff2'} as="font" type="font/woff2" crossOrigin="anonymous" /></head><body>{children}</body></html>;
 }

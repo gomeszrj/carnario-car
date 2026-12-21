@@ -27,6 +27,11 @@ dialog{color:inherit;border:0;padding:0}dialog::backdrop{background:#000a}body:h
 .gaveta{position:fixed;inset:0 0 0 auto;width:min(380px,100vw);height:100dvh;max-height:none;max-width:none;margin:0}.gaveta>div{min-height:100%;display:flex;flex-direction:column;padding:10px 18px 24px}.gaveta[open]{animation:entra .2s var(--bz)}@keyframes entra{from{translate:40px;opacity:.4}}
 .gaveta.menu{background:var(--pt);color:#fff}.gaveta.menu .fx{align-self:flex-end}.gaveta.menu nav{margin:8px 0 24px}.gaveta.menu nav ul{display:block}.gaveta.menu nav a{display:block;padding:15px 4px;font-size:21px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--gr2)}.gaveta.menu nav a[aria-current]{color:var(--am)}
 
+/* tela de abertura: o logo se preenche como barra de carregamento e o painel sobe como um portão */
+.abertura{display:none}.abre .abertura{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:26px;background:var(--pt);color:#e4e4e4;border-bottom:5px solid var(--am);animation:portao .5s 3.2s var(--bz) forwards}.abre.sai .abertura{pointer-events:none;animation:portao-ja .5s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes portao{to{translate:0 -101%;visibility:hidden}}@keyframes portao-ja{to{translate:0 -101%;visibility:hidden}}.abertura p{font-size:clamp(18px,2vw,22px);font-weight:600}
+.ab-lg{position:relative;width:min(440px,74vw)}.ab-lg svg{width:100%;fill:var(--gr2)}.ab-lg svg+svg{position:absolute;inset:0;fill:var(--am);animation:enche 1.25s .1s cubic-bezier(.45,.05,.35,1) both}@keyframes enche{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
 /* abertura */
 .hero{background:var(--pt);color:#fff;position:relative;isolation:isolate;overflow:hidden}.hero::before{content:"";position:absolute;inset:0 0 0 58%;z-index:-1;background:linear-gradient(90deg,var(--pt),#0a0a0a2e 45%,#0a0a0a66),url(/muro.webp) center/cover}
 .hero>.c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4.5vw,72px);align-items:center;padding-block:clamp(28px,4vw,52px) 92px}.h-txt h1{font-size:clamp(33px,4.5vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.026em}.h-txt p{margin:16px 0 26px;font-size:clamp(17px,1.4vw,19px);color:#d6d6d6;max-width:33em}

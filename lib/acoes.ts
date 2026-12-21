@@ -109,7 +109,7 @@ export async function salvarDepoimento(_: Estado, f: FormData): Promise<Estado> 
 /* conteúdo com histórico */
 const hora = z.string().trim().regex(/^(\d\d:\d\d-\d\d:\d\d)?$/), url = z.string().trim().max(300).regex(/^(\/|https:\/\/|$)/), regra = txt(600);
 const Conf = {
-  home: z.object({ title: txt(80).min(3), subtitle: txt(200), banner: txt(140), bannerLink: url }), about: z.object({ title: txt(80).min(3), text: txt(3000).min(3) }), sales: z.object({ freeOffer: z.literal('on').optional().transform(x => x === 'on'), warranty: txt(300) }),
+  home: z.object({ title: txt(80).min(3), subtitle: txt(200), banner: txt(140), bannerLink: url, loading: txt(40) }), about: z.object({ title: txt(80).min(3), text: txt(3000).min(3) }), sales: z.object({ freeOffer: z.literal('on').optional().transform(x => x === 'on'), warranty: txt(300) }),
   rental: z.object({ documentos: regra, prazo: regra, quilometragem: regra, devolucao: regra, cancelamento: regra, manutencao: regra, seguro: regra }),
   contact: z.object({ whatsapp: z.string().trim().regex(/^55\d{10,11}$/), phone: txt(20).min(8), email: z.email(), instagram: z.string().trim().regex(/^[\w.]{1,30}$/), street: txt(120).min(3), district: txt(60), city: txt(60).min(2), state: z.string().trim().length(2), week: hora, saturday: hora, sunday: hora, holidays: z.string().max(2000).transform(s => s.replace(/\r/g, '').trim()).refine(s => !s || s.split('\n').every(l => /^\d{4}-\d\d-\d\d(\s.*)?$/.test(l.trim()))) }),
   seo: z.object({ title: txt(70).min(5), description: txt(170).min(20) }), analytics: z.object({ ga4: z.string().trim().regex(/^(G-[A-Z0-9]{4,14})?$/), gtm: z.string().trim().regex(/^(GTM-[A-Z0-9]{4,12})?$/), pixel: z.string().trim().regex(/^\d{0,20}$/) }) };

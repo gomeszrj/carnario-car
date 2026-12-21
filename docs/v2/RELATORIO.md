@@ -24,7 +24,8 @@ Base: Documento Mestre de 21/12/2026. Ambiente dos testes: produção local (`ne
 
 ## Decisões
 
-- **Pátio 3D com rolagem longa removido**, conforme o capítulo 9. No lugar há um giro 360° que só aparece com 12 ou mais fotos reais do carro.
+- **Pátio 3D com rolagem longa removido.** O documento pede para evitar animação longa que prende a rolagem e aceita 3D onde houver benefício claro; retirar por completo foi decisão desta versão. No lugar há um giro 360° que só aparece com 12 ou mais fotos reais do carro.
+- **Tela de abertura**, pedida pela loja: o logo se preenche com a frase “Carregando seu sonho”. Aparece só na primeira entrada pela página inicial em cada visita, por 1,4 s (limite de 2,6 s se a foto demorar), e sai antes se a pessoa tocar, rolar ou usar o teclado. Anúncios abertos por link vão direto ao carro. Com ela, o desempenho da página inicial no celular simulado ficou entre 90 e 95 em três medições.
 - **Motion não foi instalado.** As transições são curtas e feitas em CSS, com menos código para o celular baixar.
 - **Tecnologia mantida:** Next.js, React, TypeScript e PostgreSQL. Three.js e GSAP saíram.
 - **Amarelo #E3C31E**, o do arquivo da logo, em vez do #F2CD15 sugerido.
@@ -33,7 +34,7 @@ Base: Documento Mestre de 21/12/2026. Ambiente dos testes: produção local (`ne
 
 ## Testes de aceite
 
-43 testes automáticos em `tests/`, todos aprovados.
+45 testes automáticos em `tests/`, todos aprovados.
 
 | Caso | Resultado | O que foi conferido |
 |---|---|---|
