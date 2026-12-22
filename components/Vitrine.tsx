@@ -1,7 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import { asset, brl, CATEGORIES, full, go, price, shot, corresponde } from '@/lib/format';
-import type { Vehicle } from '@/lib/types';
+import type { Vehicle, Settings } from '@/lib/types';
 import { Abertura } from './Abertura';
 import { Icone } from './Icone';
 
@@ -10,7 +10,7 @@ const etapas=[
   ['Qual é sua preferência de câmbio?', 'Manual','Automático','Tanto faz'],
   ['O que pesa mais na escolha?', 'Pagar menos','Modelo mais novo','Ter GNV','Negociar na promissória']
 ];
-export function Vitrine({carros,cidade,estado}:{carros:Vehicle[],cidade:string,estado:string}){
+export function Vitrine({carros,cidade,estado,home}:{home:Settings["home"],carros:Vehicle[],cidade:string,estado:string}){
  const [q,buscar]=useState(''),[cat,categoria]=useState(''),[max,preco]=useState('');
  const [respostas,setRespostas]=useState<number[]>([]);
  const janela=useRef<HTMLDialogElement>(null),titulo=useRef<HTMLHeadingElement>(null);
@@ -22,12 +22,12 @@ export function Vitrine({carros,cidade,estado}:{carros:Vehicle[],cidade:string,e
    (cambio===2||(cambio===0?/manual/i:/autom.tic|cvt/i).test(v.gear||'')) &&
    (prioridade!==2||/gnv/i.test(v.fuel||''))&&(prioridade!==3||!!v.entry)
  ).sort((a,b)=>prioridade===1?b.year-a.year:price(a)-price(b));
- return <><Abertura/>
-<section className="showroom cc-home"><div className="stage"><div className="scene"><img fetchPriority="high" src={asset("/campanha.png")} width="2079" height="756" alt="Fusca amarelo em um estúdio escuro, imagem ilustrativa da campanha"/></div>
- <div className="container stageinner"><div className="intro"><p className="eyebrow"><Icone nome="pin"/> {cidade}, {estado} <i/> Desde 2007</p><h1>Seu próximo <br/><em>carro está aqui.</em></h1>
- <p className="tagline">Compre, venda ou alugue com a Canário Car.</p>
+ return <>{home.abertura!==''&&<Abertura frase={home.abertura}/>}
+<section className="showroom cc-home"><div className="stage"><div className="scene"><img fetchPriority="high" src={asset(home.campanha||"/campanha.png")} width="2079" height="756" alt="Imagem ilustrativa da campanha Canário Car"/></div>
+ <div className="container stageinner"><div className="intro"><p className="eyebrow"><Icone nome="pin"/> {cidade}, {estado} <i/> Desde 2007</p><h1>{home.chamada||'Seu próximo'} <br/><em>{home.destaque||'carro está aqui.'}</em></h1>
+ <p className="tagline">{home.frase??'Compre, venda ou alugue com a Canário Car.'}</p>
  <div className="actions"><a className="btn" href={go("/estoque")} aria-label={"Ver "+carros.length+" veículos no estoque"}>Ver estoque</a><button className="btn outline" onClick={()=>{setRespostas([]); janela.current?.showModal()}}><Icone nome="spark"/> Meu carro ideal</button></div></div>
- <button className="replay" data-replay="" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4z"/></svg>Rever abertura</button><small className="illustrative">Imagem ilustrativa</small></div></div>
+ {home.abertura!==''&&<button className="replay" data-replay="" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4z"/></svg>Rever abertura</button>}<small className="illustrative">Imagem ilustrativa</small></div></div>
    <form className="container finder" action={go('/estoque')}>
    <label><Icone nome="car"/><span>Marca ou modelo<input name="q" type="search" placeholder="Qual carro você procura?" maxLength={120} list="modelos" value={q} onChange={e=>buscar(e.target.value)}/></span></label>
    <datalist id="modelos">{[...new Set(carros.map(v=>v.brand+' '+v.name))].sort().map(m=><option key={m} value={m}/>)}</datalist>

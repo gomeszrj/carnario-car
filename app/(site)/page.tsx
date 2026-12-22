@@ -16,8 +16,8 @@ export default async function Inicio() {
   const cats = CATEGORIES.map(([k, n]) => ({ k, n, q: carros.filter(v => v.category === k) })).filter(c => c.q.length);
   return <><JsonLd d={loja(s)} />
     <HomeExperiencia inicio={<>
-      <Vitrine carros={carros} cidade={s.contact.city} estado={s.contact.state} />
-      {fila.length > 0 && <section className="cc-destaques"><div className="c"><div className="cc-secao-titulo"><h2>Em destaque</h2><a href={go('/estoque')}>Ver todo o estoque</a></div><ul className="gr">{fila.slice(0, 6).map((v, i) => <CardCarro key={v.id} v={v} eager={i < 2} />)}</ul></div></section>}
+      <Vitrine home={s.home} carros={carros} cidade={s.contact.city} estado={s.contact.state} />
+      {fila.length > 0 && <section className="cc-destaques"><div className="c"><div className="cc-secao-titulo"><h2>{s.home.tituloEstoque||'Em destaque'}</h2><a href={go('/estoque')}>Ver todo o estoque</a></div><ul className="gr">{fila.slice(0, 6).map((v, i) => <CardCarro key={v.id} v={v} eager={i < 2} />)}</ul></div></section>}
     </>} patio={<section className="palco" data-ato="abertura" aria-label="Pátio da Canário Car"><div className="tela">
       <div className="cartaz">{capa && <img src={asset(shot(capa)!.url)} alt="" width={shot(capa)!.width} height={shot(capa)!.height} fetchPriority="high" />}</div>
       <CenaPatio total={carros.length} carros={rec.map(v => { const c = shot(v)!; return { slug: v.slug, url: asset(c.url), small: asset(c.small), width: c.width, height: c.height }; })} />

@@ -22,10 +22,10 @@ export async function startSession(id: string) {
 export async function endSession() { const c = await cookies(), t = c.get(NAME)?.value; if (t) await db()`delete from sessions where token_hash = ${sha(t)}`; c.delete(NAME); }
 export const currentUser = cache(async (): Promise<User | null> => {
   const t = (await cookies()).get(NAME)?.value; if (!t || !hasDb) return null;
-  return (await db()<User[]>`select u.id, u.email, u.name, u.role from sessions s join users u on u.id = s.user_id where s.token_hash = ${sha(t)} and s.expires_at > now() and u.active`)[0] ?? null;
+  return (await db()<User[]>`select u.id, u.email, u.name, u.role from sessions s join users u on u.id = s.user_id where s.token_hash = ${sha(t)} and s.expires_at > now() and u.active and u.role = 'admin'`)[0] ?? null;
 });
 export async function requireUser(role?: 'admin') {
-  const u = await currentUser(); if (!u) redirect('/admin/entrar'); if (role && u.role !== role) redirect('/admin?negado=1'); return u;
+  const u = await currentUser(); if (!u || u.role !== 'admin') redirect('/admin/entrar'); return u;
 }
 /** IP só vira um código irreversível, usado para limitar abuso. */
 export async function ipKey() { const h = await headers(), ip = h.get('x-forwarded-for')?.split(',')[0].trim() || 'local'; return createHmac('sha256', process.env.APP_SECRET || sha('canario:' + DB_URL)).update(ip).digest('hex').slice(0, 24); }

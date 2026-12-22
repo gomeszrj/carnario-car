@@ -17,7 +17,7 @@ export async function entrar(_: Estado, f: FormData): Promise<Estado> {
   if (!hasDb) return { erro: 'O banco de dados ainda não foi configurado.' };
   const email = String(f.get('email') || '').trim().toLowerCase().slice(0, 200), senha = String(f.get('senha') || '').slice(0, 200), ruim = { erro: 'E-mail ou senha incorretos.' };
   if (!await allow('login-ip:' + await ipKey(), 20, 900) || !await allow('login:' + email, 8, 900)) return { erro: 'Muitas tentativas. Espere 15 minutos.' };
-  const [u] = await db()`select id, password_hash from users where email = ${email} and active`;
+  const [u] = await db()`select id, password_hash from users where email = ${email} and active and role = 'admin'`;
   // compara sempre, para o tempo de resposta não revelar se o e-mail existe
   const certo = await checkPassword(senha, u?.password_hash ?? await (falsa ??= hashPassword('senha-que-ninguem-usa'))); if (!u || !certo) return ruim;
   await startSession(u.id); redirect('/admin');
@@ -30,7 +30,7 @@ export async function aceitarConvite(_: Estado, f: FormData): Promise<Estado> {
   const hash = await hashPassword(p.data.senha);
   const r = await db().begin(async sql => {
     if ((await sql`select 1 from users where email = ${p.data.email}`).length) return 'email';
-    const [c] = await sql`delete from invites where token_hash = ${sha(p.data.convite)} and expires_at > now() returning role`; if (!c) return 'convite';
+    const [c] = await sql`delete from invites where token_hash = ${sha(p.data.convite)} and expires_at > now() and role = 'admin' returning role`; if (!c) return 'convite';
     const [u] = await sql`insert into users (name, email, role, password_hash) values (${p.data.name}, ${p.data.email}, ${c.role}, ${hash}) returning id`; return { id: u.id as string };
   });
   if (r === 'email') return { erro: 'Já existe alguém com esse e-mail.' }; if (r === 'convite') return { erro: 'Este convite já foi usado ou venceu.' };
@@ -80,22 +80,37 @@ export async function fotoPrincipal(f: FormData) { await requireUser(); const id
 
 export async function salvarAluguel(_: Estado, f: FormData): Promise<Estado> {
   const u = await requireUser(), p = z.object({ name: txt(60).min(1), year: num.pipe(z.number().min(1980).max(2100)), info: txt(120) }).safeParse(Object.fromEntries(f)); if (!p.success) return erro(p.error);
-  const tiers = String(f.get('tabela_precos') || '').split('\n').map(l => l.split('=').map(x => +x.replace(/\D/g, ''))).filter(l => l.length === 2 && l[0] > 0 && l[1] > 0).map(([deposit, week]) => ({ deposit, week })); if (!tiers.length) return { erro: 'Escreva a tabela com uma linha por caução, assim: 1000 = 700' };
-  const sql = db(), d = { ...p.data, tiers: sql.json(tiers) }, id = String(f.get('id') || ''); if (id) await sql`update rentals set ${sql(d as never)} where id = ${z.uuid().parse(id)}`; else await sql`insert into rentals ${sql({ ...d, position: 999 } as never)}`; await audit(u, 'salvou', 'aluguel', id); publica(); return { ok: 'Salvo.' };
+  const depositos=f.getAll('deposit'), semanas=f.getAll('week');
+  const valores=z.array(z.object({deposit:z.coerce.number().int().min(0).max(999999),week:z.coerce.number().int().min(1).max(999999)})).min(1).max(15).safeParse(depositos.map((deposit,i)=>({deposit,week:semanas[i]})));
+  if(!valores.success||depositos.some(x=>x==='')||depositos.length!==semanas.length) return {erro:'Preencha todas as faixas com valores inteiros em reais.'};
+  const tiers=valores.data.sort((a,b)=>a.deposit-b.deposit);
+  if(new Set(tiers.map(t=>t.deposit)).size!==tiers.length)return {erro:'Cada caução precisa ter um único preço por semana.'};
+  const sql = db(), d = { ...p.data, active:f.get('active')==='on', tiers: sql.json(tiers) }, id = String(f.get('id') || ''); if (id) await sql`update rentals set ${sql(d as never)} where id = ${z.uuid().parse(id)}`; else await sql`insert into rentals ${sql({ ...d, position: 999 } as never)}`; await audit(u, 'salvou', 'aluguel', id); publica(); return { ok: 'Salvo.' };
 }
 export async function salvarPergunta(_: Estado, f: FormData): Promise<Estado> { const u = await requireUser(), p = z.object({ question: txt(200).min(3), answer: txt(1500).min(3) }).safeParse(Object.fromEntries(f)); if (!p.success) return erro(p.error); const sql = db(), id = String(f.get('id') || ''); if (id) await sql`update faqs set ${sql(p.data)} where id = ${z.uuid().parse(id)}`; else await sql`insert into faqs ${sql({ ...p.data, position: 999 })}`; await audit(u, 'salvou', 'pergunta', id); publica(); return { ok: 'Salvo.' }; }
 export async function salvarDepoimento(_: Estado, f: FormData): Promise<Estado> { const u = await requireUser(), p = z.object({ author: txt(80).min(2), text: txt(800).min(3), source: txt(80) }).safeParse(Object.fromEntries(f)); if (!p.success) return erro(p.error); if (!f.get('id') && f.get('real') !== 'on') return { erro: 'Confirme que o depoimento é real e autorizado.' }; const sql = db(), id = String(f.get('id') || ''); if (id) await sql`update testimonials set ${sql(p.data)} where id = ${z.uuid().parse(id)}`; else await sql`insert into testimonials ${sql({ ...p.data, active: true, position: 999 })}`; await audit(u, 'salvou', 'depoimento', id); publica(); return { ok: 'Salvo.' }; }
 
 const hora = z.string().trim().regex(/^(\d\d:\d\d-\d\d:\d\d)?$/), link = z.string().trim().max(300).regex(/^(\/|https:\/\/|$)/);
 const Conf = {
-  home: z.object({ title: txt(80).min(3), subtitle: txt(200), banner: txt(140), bannerLink: link }), about: z.object({ title: txt(80).min(3), text: txt(3000).min(3) }),
+  home: z.object({ chamada:txt(32), destaque:txt(32), frase:txt(110), abertura:txt(65), campanha:txt(90).regex(/^($|\/campanha\.png|\/media\/[a-f0-9-]{36})$/), tituloEstoque:txt(60), tituloAluguel:txt(60), textoAluguel:txt(200), title: txt(80).min(3), subtitle: txt(200), banner: txt(140), bannerLink: link }), about: z.object({ title: txt(80).min(3), text: txt(3000).min(3) }),
   contact: z.object({ whatsapp: z.string().trim().regex(/^55\d{10,11}$/), phone: txt(20).min(8), email: z.email(), instagram: z.string().trim().regex(/^[\w.]{1,30}$/), street: txt(120).min(3), district: txt(60), city: txt(60).min(2), state: z.string().trim().length(2), week: hora, saturday: hora, sunday: hora }),
   seo: z.object({ title: txt(70).min(5), description: txt(170).min(20) }), analytics: z.object({ ga4: z.string().trim().regex(/^(G-[A-Z0-9]{4,14})?$/), gtm: z.string().trim().regex(/^(GTM-[A-Z0-9]{4,12})?$/), pixel: z.string().trim().regex(/^\d{0,20}$/) }) };
-export async function salvarConteudo(_: Estado, f: FormData): Promise<Estado> { const u = await requireUser('admin'), k = z.enum(['home', 'about', 'contact', 'seo', 'analytics']).parse(f.get('grupo')), p = Conf[k].safeParse(Object.fromEntries(f)); if (!p.success) return erro(p.error); const sql = db(), v = sql.json(p.data); await sql`insert into settings (key, value) values (${k}, ${v}) on conflict (key) do update set value = excluded.value, updated_at = now()`; await audit(u, 'editou', 'conteúdo', k); publica(); return { ok: 'Salvo. O site já foi atualizado.' }; }
+export async function salvarConteudo(_: Estado, f: FormData): Promise<Estado> { const u = await requireUser('admin'), k = z.enum(['home', 'about', 'contact', 'seo', 'analytics']).parse(f.get('grupo')), p = Conf[k].safeParse(Object.fromEntries(f)); if (!p.success) return erro(p.error); const sql = db();
+  if(k==='home'){
+    const foto=f.get('fotoCapa');
+    if(foto instanceof File && foto.size>0){
+      if(foto.size>3500000)return {erro:'A imagem precisa ter até 3,5 MB.'};
+      let bytes:Buffer;
+      try{bytes=await sharp(Buffer.from(await foto.arrayBuffer()),{limitInputPixels:36000000}).rotate().resize(2080,756,{fit:'cover'}).webp({quality:86}).toBuffer()}catch{return {erro:'Selecione uma foto válida.'}}
+      const [m]=await sql`insert into media (mime,bytes) values ('image/webp',${bytes}) returning id`;
+      Object.assign(p.data,{campanha:'/media/'+m.id});
+    }else if(f.get('original')==='on')Object.assign(p.data,{campanha:'/campanha.png'});
+  }
+  const v = sql.json(p.data); await sql`insert into settings (key, value) values (${k}, ${v}) on conflict (key) do update set value = excluded.value, updated_at = now()`; await audit(u, 'editou', 'conteúdo', k); publica(); return { ok: 'Salvo. O site já foi atualizado.' }; }
 
 export async function situacaoPedido(f: FormData) { await requireUser(); await db()`update leads set status = ${z.enum(['novo', 'em contato', 'concluído']).parse(f.get('status'))} where id = ${uuid(f)}`; revalidatePath('/admin', 'layout'); }
 export async function excluirPedido(f: FormData) { const u = await requireUser(), id = uuid(f); await db()`delete from leads where id = ${id}`; await audit(u, 'excluiu', 'pedido', id); revalidatePath('/admin', 'layout'); }
 
-export async function salvarPessoa(_: Estado, f: FormData): Promise<Estado> { const u = await requireUser('admin'), p = z.object({ name: txt(80).min(2), email: z.email().transform(s => s.toLowerCase()), senha: z.string().min(10).max(200), role: z.enum(['admin', 'editor']) }).safeParse(Object.fromEntries(f)); if (!p.success) return p.error.issues[0].path[0] === 'senha' ? { erro: 'A senha precisa de pelo menos 10 caracteres.' } : erro(p.error); const sql = db(); if ((await sql`select 1 from users where email = ${p.data.email}`).length) return { erro: 'Já existe alguém com esse e-mail.' }; const [r] = await sql`insert into users (name, email, role, password_hash) values (${p.data.name}, ${p.data.email}, ${p.data.role}, ${await hashPassword(p.data.senha)}) returning id`; await audit(u, 'criou', 'pessoa', r.id); revalidatePath('/admin/equipe'); return { ok: 'Acesso criado.' }; }
+export async function salvarPessoa(_: Estado, f: FormData): Promise<Estado> { const u = await requireUser('admin'), p = z.object({ name: txt(80).min(2), email: z.email().transform(s => s.toLowerCase()), senha: z.string().min(10).max(200), role: z.literal('admin') }).safeParse(Object.fromEntries(f)); if (!p.success) return p.error.issues[0].path[0] === 'senha' ? { erro: 'A senha precisa de pelo menos 10 caracteres.' } : erro(p.error); const sql = db(); if ((await sql`select 1 from users where email = ${p.data.email}`).length) return { erro: 'Já existe alguém com esse e-mail.' }; const [r] = await sql`insert into users (name, email, role, password_hash) values (${p.data.name}, ${p.data.email}, ${p.data.role}, ${await hashPassword(p.data.senha)}) returning id`; await audit(u, 'criou', 'pessoa', r.id); revalidatePath('/admin/equipe'); return { ok: 'Acesso criado.' }; }
 export async function alternarPessoa(f: FormData) { const u = await requireUser('admin'), id = uuid(f); if (id === u.id) return; const sql = db(); await sql`update users set active = not active where id = ${id}`; await sql`delete from sessions where user_id = ${id}`; await audit(u, 'alternou', 'pessoa', id); revalidatePath('/admin/equipe'); }
 export async function trocarSenha(_: Estado, f: FormData): Promise<Estado> { const u = await requireUser(), a = String(f.get('atual') || ''), n = String(f.get('nova') || ''), sql = db(), [r] = await sql`select password_hash from users where id = ${u.id}`; if (!await allow('senha:' + u.id, 8, 900)) return { erro: 'Muitas tentativas. Espere 15 minutos.' }; if (!await checkPassword(a, r.password_hash)) return { erro: 'A senha atual está incorreta.' }; if (n.length < 10) return { erro: 'A nova senha precisa de pelo menos 10 caracteres.' }; await sql`update users set password_hash = ${await hashPassword(n)} where id = ${u.id}`; await sql`delete from sessions where user_id = ${u.id}`; await startSession(u.id); return { ok: 'Senha trocada. Os outros aparelhos foram desconectados.' }; }

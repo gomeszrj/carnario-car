@@ -4,6 +4,6 @@ export type Rental = { id: string; name: string; year: number; info: string; tie
 export type Faq = { id: string; question: string; answer: string; active: boolean; position: number };
 export type Testimonial = { id: string; author: string; text: string; source: string; active: boolean; position: number };
 export type Settings = {
-  home: { title: string; subtitle: string; banner: string; bannerLink: string }; about: { title: string; text: string };
+  home: { chamada?:string; destaque?:string; frase?:string; abertura?:string; campanha?:string; tituloEstoque?:string; tituloAluguel?:string; textoAluguel?:string; title: string; subtitle: string; banner: string; bannerLink: string }; about: { title: string; text: string };
   contact: { whatsapp: string; phone: string; email: string; instagram: string; street: string; district: string; city: string; state: string; week: string; saturday: string; sunday: string };
   seo: { title: string; description: string }; analytics: { ga4: string; gtm: string; pixel: string } };

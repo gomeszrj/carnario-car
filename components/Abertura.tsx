@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { iniciar } from './animacao';
 import { asset } from '@/lib/format';
-export function Abertura(){
+export function Abertura({frase}:{frase?:string}){
   useEffect(()=>iniciar(),[]);
   return (<dialog id="ignition" aria-label="Abertura da Canário Car">
  <canvas aria-hidden="true"></canvas>
@@ -15,7 +15,7 @@ export function Abertura(){
    </svg>
    <div className="glint"></div><div className="mirror"></div>
   </div>
-  <div className="copy"><p>Carregando o seu <strong>sonho...</strong></p><div className="meter" aria-hidden="true"><span><i></i></span><b>0%</b></div></div>
+  <div className="copy"><p>{!frase||frase==='Carregando o seu sonho...'?<>Carregando o seu <strong>sonho...</strong></>:frase}</p><div className="meter" aria-hidden="true"><span><i></i></span><b>0%</b></div></div>
  </div>
  <div className="heritage">São Gonçalo • Desde 2007</div>
 </dialog>)
