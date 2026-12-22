@@ -1,3 +1,5 @@
+import './vitrine.css';
+import './abertura.css';
 import { Consentimento } from '@/components/Consentimento';
 import { Interacoes } from '@/components/Interacoes';
 import { Topo } from '@/components/Topo';

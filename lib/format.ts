@@ -2,7 +2,7 @@ import type { Photo, Settings, Vehicle } from './types';
 export const CATEGORIES = [['hatch', 'Hatch'], ['sedan', 'Sedan'], ['4x4', '4x4'], ['minivan', 'Minivan'], ['picape-e-carga', 'Picape e carga'], ['classico', 'Clássico'], ['moto', 'Moto']] as const;
 export const catName = (s: string) => CATEGORIES.find(c => c[0] === s)?.[1] ?? s;
 export const brl = (n: number) => 'R$\u00a0' + n.toLocaleString('pt-BR');
-export const km = (n: number | null) => n ? n.toLocaleString('pt-BR') + ' km' : null;
+export const km = (n: number | null) => n !== null ? n.toLocaleString('pt-BR') + ' km' : null;
 export const model = (v: Vehicle) => [v.name, v.version].filter(Boolean).join(' ');
 export const full = (v: Vehicle) => `${v.brand} ${model(v)} ${v.year}`;
 export const price = (v: Vehicle) => v.promo_price ?? v.price;
@@ -19,3 +19,8 @@ export const HOMOLOG = process.env.NEXT_PUBLIC_HOMOLOG === '1';
 /** Endereço de arquivo e de página. Na prévia de homologação os caminhos são relativos. */
 export const asset = (p: string) => HOMOLOG ? '.' + p : p;
 export const go = (p: string) => HOMOLOG ? '#' + (p.replace(/^\//, '').replace(/\//g, '--').replace(/#.*/, '') || 'inicio') : p;
+const plano = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export function corresponde(v:Vehicle, q:string, cat:string, teto:number){
+  const t=plano([full(v),v.fuel,v.gear].join(' '));
+  return plano(q).split(/\s+/).every(x=>t.includes(x)) && price(v)<=teto && (!cat||v.category===cat);
+}
