@@ -7,7 +7,8 @@ export function db() {
   if (!hasDb) throw new Error('DATABASE_URL não configurada');
   if (g.__sql) return g.__sql;
   const { url, ssl } = conexao();
-  return (g.__sql = postgres(url, { ssl, max: 5, prepare: false, idle_timeout: 20, connect_timeout: 8, onnotice: () => {} }));
+  // O pooler de transações do Supabase exige uma consulta por vez em cada conexão.
+  return (g.__sql = postgres(url, { ssl, max: 5, max_pipeline: 1, prepare: false, idle_timeout: 20, connect_timeout: 8, onnotice: () => {} }));
 }
 /** Limita tentativas por chave em janelas fixas. Devolve false quando passou do limite. */
 export async function allow(key: string, max: number, seconds: number) {
